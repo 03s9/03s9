@@ -2,14 +2,6 @@
 
 <img src="assets/badges-sky.svg" alt="Stack: Python, Rust, SQL, Java, TypeScript, Claude Code, Git CI/CD, Polars, Pandas, FastAPI, Spring Boot" width="100%">
 
-<img src="assets/ascii/rain-stream.gif" alt="Cavaleiro em ASCII sob chuva de dados" width="100%">
-
-<img src="assets/ascii/rain-sword.gif" alt="Cavaleiro de espada erguida em ASCII sob chuva de dados" width="100%">
-
-<img src="assets/ascii/rain-portrait.gif" alt="Cavaleiro de pé com a espada para o alto, em ASCII sob chuva de dados" width="50%">
-
-Ao vivo (WebGL2): [03s9.github.io/03s9/ascii](https://03s9.github.io/03s9/ascii/)
-
 ## Sobre
 
 <img src="assets/about.svg" alt="Sou o Vitor. Trabalho com engenharia de dados, backend e ferramentas de IA: pipelines de dados, extração de documentos, agentes e LLMs locais, e exploro motores de dados nativos em Rust. Fora do código: anime, mangá e música (mais abaixo)." width="100%">
