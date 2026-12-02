@@ -30,7 +30,7 @@
 <img src="assets/generated/activity.svg" alt="Atividade recente: últimos PRs mergeados e commits públicos" width="100%">
 
 <details>
-<summary><picture><img src="assets/personal-toggle.svg" alt="Pessoal e gostos: clique para abrir anime, mangá e música" width="100%"></picture></summary>
+<summary><picture><img src="assets/personal-toggle.svg" alt="Pessoal e gostos: clique para abrir ou fechar anime, mangá e música" width="96%"></picture></summary>
 
 <img src="assets/generated/anilist.svg" alt="AniList: estatísticas de anime e mangá, o que estou assistindo e lendo e meus favoritos" width="100%">
 

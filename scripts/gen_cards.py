@@ -42,7 +42,7 @@ MOB = [("FOCO", FOCO), ("STACK", STACK),
 y, body = 20, ""
 for i, (title, items) in enumerate(MOB):
     h = 74 + len(items) * 28
-    body += card(20, y, 552, h, title, lines(44, y + 88, 28, items), i, 8)
+    body += card(20, y, 552, h, title, lines(44, y + 88, 28, items, prefix="" if title == "AGORA" else "&gt; "), i, 8)
     y += h + 24
 css = f".h{{font:900 26px {MONO};fill:{B};letter-spacing:2px}}.t{{font:700 17px {MONO};fill:{B}}}"
 (A / "bento-mobile.svg").write_text(frame(600, y, ALT, ALT, css, body))
@@ -59,7 +59,7 @@ banner_css = (f".h{{font:900 30px {MONO};fill:{B};letter-spacing:3px}}.t{{font:7
               ".ring{transform-box:fill-box;transform-origin:center;animation:ring 1.6s ease-out infinite}"
               f"@keyframes ring{{from{{opacity:.8;transform:scale(1)}}to{{opacity:0;transform:scale(1.7)}}}}"
               "@media (prefers-reduced-motion:reduce){.nt,.chev,.ring{animation:none}.nt{opacity:.8}}")
-inner = (lines(44, 94, 0, ["anime · mangá · música  —  clique para abrir"], prefix="")
+inner = (lines(44, 94, 0, ["anime · mangá · música  —  clique para abrir / fechar"], prefix="")
          + f'<circle class="ring" cx="910" cy="64" r="26" fill="none" stroke="{P}" stroke-width="3"/>'
          f'<circle cx="910" cy="64" r="26" fill="{B}"/>'
          f'<g class="chev"><path d="M898 58l12 12 12-12" fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>')
