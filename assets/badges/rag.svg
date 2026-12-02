@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="76" viewBox="0 0 112 76" role="img" aria-label="RAG">
+<title>RAG</title>
+<style>
+.float{animation:fl 4.1s ease-in-out -0.7s infinite}
+.c1{animation:d1 11s ease-in-out -0.7s infinite alternate}
+.c2{animation:d2 14s ease-in-out -0.7s infinite alternate}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes d1{to{transform:translateX(7px)}}
+@keyframes d2{to{transform:translateX(-7px)}}
+@media (prefers-reduced-motion:reduce){.float,.c1,.c2{animation:none}}
+.t{font-family:'Courier New',ui-monospace,monospace;font-weight:900;font-size:14px;fill:#0032A8}
+</style>
+<g class="c1" fill="#FEF1CF" stroke="#0032A8" stroke-width="1.5"><path d="M6 24a5 5 0 0 1 4-8 6 6 0 0 1 11-1 5 5 0 0 1 3 9z"/></g>
+<g class="c2" fill="#FEF1CF" stroke="#0032A8" stroke-width="1.5"><path d="M78 68a4 4 0 0 1 3-7 5 5 0 0 1 9-1 4 4 0 0 1 3 8z"/></g>
+<g class="float">
+<rect x="11" y="19" width="96" height="38" rx="19" fill="#0032A8"/>
+<rect x="8" y="16" width="96" height="38" rx="19" fill="#FEF1CF" stroke="#0032A8" stroke-width="2.5"/>
+<g transform="translate(24 24) scale(1.0833)" fill="#0032A8"><path d="M2 5a8 3 0 1 0 16 0a8 3 0 1 0-16 0zM2 8v3c0 1.66 3.58 3 8 3s8-1.34 8-3V8c0 1.66-3.58 3-8 3S2 9.66 2 8zM2 14v3c0 1.66 3.58 3 8 3 .7 0 1.4-.04 2-.12v-3c-.64.08-1.3.12-2 .12-4.42 0-8-1.34-8-3zM13 17a4 4 0 1 1 8 0a4 4 0 1 1-8 0zM14.8 17a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0zM19.6 20.9l1.3-1.3 2.6 2.6-1.3 1.3z"/></g>
+<text class="t" x="56" y="40">RAG</text>
+</g>
+</svg>

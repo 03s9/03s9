@@ -5,6 +5,8 @@ Uso: GH_TOKEN=... python3 scripts/gen_dashboard.py <user> <saida.svg>
 import json, os, sys, urllib.request
 from html import escape
 
+from cardkit import card, frame
+
 USER, OUT = sys.argv[1], sys.argv[2]
 TOKEN = os.environ.get("GH_TOKEN", "")
 BLUE, CREAM, PINK = "#0032A8", "#FEF1CF", "#FC3B7F"
@@ -47,19 +49,12 @@ nums = [("REPOS PÚBLICOS", len(repos)), ("ESTRELAS RECEBIDAS", stars_recv),
         ("SEGUIDORES", user["followers"]), ("CONTRIBUIÇÕES (12M)", "—" if contrib is None else contrib)]
 
 
-def card(x, y, w, h, title, body):
-    return (f'<rect x="{x+8}" y="{y+8}" width="{w}" height="{h}" rx="10" fill="{BLUE}"/>'
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{CREAM}" stroke="{BLUE}" stroke-width="3"/>'
-            f'<text x="{x+24}" y="{y+40}" class="h">{title}</text>'
-            f'<rect x="{x+24}" y="{y+52}" width="48" height="4" fill="{BLUE}"/>{body}')
-
-
 b1 = ""
 for i, (name, v) in enumerate(top):
     yy = 100 + i * 42; pct = v / total * 100; bw = max(4, round(pct / 100 * 250))
     b1 += (f'<text x="44" y="{yy+14}" class="t">{escape(name)}</text>'
            f'<rect x="170" y="{yy}" width="250" height="18" rx="4" fill="{BLUE}" fill-opacity=".15"/>'
-           f'<rect x="170" y="{yy}" width="{bw}" height="18" rx="4" fill="{PINK if i % 2 else BLUE}"/>'
+           f'<rect class="gr" x="170" y="{yy}" width="{bw}" height="18" rx="4" fill="{PINK if i % 2 else BLUE}"/>'
            f'<text x="432" y="{yy+14}" class="t">{pct:.0f}%</text>')
 b2 = ""
 for i, (lab, v) in enumerate(nums):
@@ -72,15 +67,12 @@ for i, s in enumerate(starred):
            f'<text x="600" y="{yy}" class="t">{escape(s["language"] or "—")}</text>'
            f'<text x="860" y="{yy}" class="t">{s["stargazers_count"]:,} ★</text>')
 H = 438 + max(len(starred), 1) * 30 + 30
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{H}" viewBox="0 0 1000 {H}" role="img" aria-label="Dashboard: linguagens mais usadas, números do GitHub e repositórios salvos">
-<title>Dashboard de status</title>
-<style>.h{{font:900 24px 'Courier New',ui-monospace,monospace;fill:{BLUE};letter-spacing:2px}}.t{{font:700 15px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}.s{{font-size:13px}}.n{{font:900 40px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}</style>
-<rect width="1000" height="{H}" rx="12" fill="{PINK}"/>
-{card(20, 20, 470, 300, "LINGUAGENS", b1)}
-{card(510, 20, 470, 300, "NÚMEROS", b2)}
-{card(20, 340, 960, H - 372, "SALVOS", b3)}
-</svg>
-'''
+LABEL = "Dashboard: linguagens mais usadas, números do GitHub e repositórios salvos"
+CSS = (f".h{{font:900 24px 'Courier New',ui-monospace,monospace;fill:{BLUE};letter-spacing:2px}}.t{{font:700 15px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}"
+       f".s{{font-size:13px}}.n{{font:900 40px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}")
+svg = frame(1000, H, LABEL, "Dashboard de status", CSS,
+            card(20, 20, 470, 300, "LINGUAGENS", b1, 0) + card(510, 20, 470, 300, "NÚMEROS", b2, 1)
+            + card(20, 340, 960, H - 372, "SALVOS", b3, 2))
 open(OUT, "w", encoding="utf-8").write(svg)
 print("ok", OUT, [k for k, _ in top], len(starred))
 
@@ -91,7 +83,7 @@ for i, (name, v) in enumerate(top):
     yy = 96 + i * 44; pct = v / total * 100; bw = max(4, round(pct / 100 * 300))
     mb1 += (f'<text x="44" y="{yy+15}" class="t">{escape(name)}</text>'
             f'<rect x="170" y="{yy}" width="300" height="20" rx="4" fill="{BLUE}" fill-opacity=".15"/>'
-            f'<rect x="170" y="{yy}" width="{bw}" height="20" rx="4" fill="{PINK if i % 2 else BLUE}"/>'
+            f'<rect class="gr" x="170" y="{yy}" width="{bw}" height="20" rx="4" fill="{PINK if i % 2 else BLUE}"/>'
             f'<text x="484" y="{yy+15}" class="t">{pct:.0f}%</text>')
 h1 = 96 + max(len(top), 1) * 44 + 16
 mb2 = ""
@@ -110,18 +102,12 @@ h3 = 96 + max(len(starred), 1) * 34 + 8
 MH = y3 + h3 + 24
 
 
-def mcard(y, h, title, body):
-    return card(20, y, 560, h, title, f'<g transform="translate(0 {y - 20})">{body}</g>')
+def mcard(y, h, title, body, i):
+    return card(20, y, 560, h, title, f'<g transform="translate(0 {y - 20})">{body}</g>', i)
 
 
-msvg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{MW}" height="{MH}" viewBox="0 0 {MW} {MH}" role="img" aria-label="Dashboard: linguagens mais usadas, números do GitHub e repositórios salvos">
-<title>Dashboard de status (versão estreita)</title>
-<style>.h{{font:900 24px 'Courier New',ui-monospace,monospace;fill:{BLUE};letter-spacing:2px}}.t{{font:700 17px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}.s{{font-size:14px}}.n{{font:900 40px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}</style>
-<rect width="{MW}" height="{MH}" rx="12" fill="{PINK}"/>
-{mcard(20, h1, "LINGUAGENS", mb1)}
-{mcard(y2, h2, "NÚMEROS", mb2)}
-{mcard(y3, h3, "SALVOS", mb3)}
-</svg>
-'''
+MCSS = CSS.replace("font:700 15px", "font:700 17px").replace(".s{font-size:13px}", ".s{font-size:14px}")
+msvg = frame(MW, MH, LABEL, "Dashboard de status (versão estreita)", MCSS,
+             mcard(20, h1, "LINGUAGENS", mb1, 0) + mcard(y2, h2, "NÚMEROS", mb2, 1) + mcard(y3, h3, "SALVOS", mb3, 2))
 open(OUT.replace(".svg", "-mobile.svg"), "w", encoding="utf-8").write(msvg)
 print("ok mobile", OUT.replace(".svg", "-mobile.svg"))
