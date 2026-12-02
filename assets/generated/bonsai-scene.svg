@@ -2,7 +2,7 @@
 <title>Bonsai em pixel art que cresce com o histórico do GitHub, balançando ao vento sob um céu estrelado</title>
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061A63"/><stop offset=".6" stop-color="#0032A8"/><stop offset="1" stop-color="#FC3B7F"/></linearGradient></defs>
 <style>
-.m{font-family:'Courier New',ui-monospace,monospace;fill:#FEF1CF}
+.m{font-family:'S9',ui-monospace,monospace;fill:#FEF1CF}
 .tw{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
 .sway{transform-origin:560px 354px;animation:sw 6s ease-in-out infinite alternate}
 @keyframes sw{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
