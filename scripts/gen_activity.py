@@ -6,6 +6,8 @@ import json, os, sys, time, urllib.request
 from datetime import datetime, timezone
 from html import escape
 
+from cardkit import card, frame
+
 USER, OUT = sys.argv[1], sys.argv[2]
 TOKEN = os.environ.get("GH_TOKEN", "")
 B, C, P = "#0032A8", "#FEF1CF", "#FC3B7F"
@@ -71,12 +73,9 @@ for i, (kind, title, repo, t) in enumerate(rows):
              f'<text x="716" y="{y}" class="t s">{escape(trunc(repo, 18))}</text><text x="880" y="{y}" class="t s">{ago(t)}</text>')
 if not rows:
     body = f'<text x="44" y="110" class="t">Sem atividade pública recente.</text>'
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{H}" viewBox="0 0 1000 {H}" role="img" aria-label="Atividade recente no GitHub: PRs e commits públicos">
-<title>Atividade recente</title>
-<style>.h{{font:900 24px 'Courier New',ui-monospace,monospace;fill:{B};letter-spacing:2px}}.t{{font:700 16px 'Courier New',ui-monospace,monospace;fill:{B}}}.s{{font-size:14px}}.k{{font:900 12px 'Courier New',ui-monospace,monospace;fill:{C}}}</style>
-<rect width="1000" height="{H}" rx="12" fill="{P}"/>
-<rect x="28" y="28" width="960" height="{H-48}" rx="10" fill="{B}"/><rect x="20" y="20" width="960" height="{H-48}" rx="10" fill="{C}" stroke="{B}" stroke-width="3"/>
-<text x="44" y="60" class="h">ATIVIDADE RECENTE</text><rect x="44" y="70" width="48" height="4" fill="{B}"/>{body}</svg>
-'''
+CSS = (f".h{{font:900 24px 'Courier New',ui-monospace,monospace;fill:{B};letter-spacing:2px}}.t{{font:700 16px 'Courier New',ui-monospace,monospace;fill:{B}}}"
+       f".s{{font-size:14px}}.k{{font:700 12px 'Courier New',ui-monospace,monospace;fill:{C}}}")
+svg = frame(1000, H, "Atividade recente no GitHub: PRs e commits públicos", "Atividade recente", CSS,
+            card(20, 20, 960, H - 48, "ATIVIDADE RECENTE", body, 0, 10, 40, 50))
 open(OUT, "w", encoding="utf-8").write(svg)
 print("ok", OUT, len(rows), "rows")

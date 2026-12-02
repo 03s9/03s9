@@ -6,8 +6,9 @@ import pathlib, random, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "assets/badges", ROOT / "assets/badges-sky.svg"
-ORDER = ["python", "rust", "sql", "java", "typescript", "claude-code", "git-cicd",
-         "polars", "pandas", "fastapi", "spring-boot"]
+ORDER = ["python", "rust", "sql", "java", "typescript", "javascript", "shell", "html-css",
+         "polars", "pandas", "duckdb", "fastapi", "spring-boot", "docker",
+         "langchain", "langgraph", "rag", "claude-code", "git-cicd"]
 BLUE, CREAM, PINK, NAVY = "#0032A8", "#FEF1CF", "#FC3B7F", "#061A63"
 W, GAP, PAD = 1000, 14, 40
 rnd = random.Random(7)  # céu determinístico
@@ -39,6 +40,8 @@ for b in badges:
         rows.append(cur); cur, cw = [], 0
     cw += (GAP if cur else 0) + b["w"]; cur.append(b)
 rows.append(cur)
+per = -(-len(badges) // len(rows))  # mesma contagem de linhas, distribuição equilibrada
+rows = [badges[i:i + per] for i in range(0, len(badges), per)]
 RH = 84; TOP = 56; H = TOP + len(rows) * RH + 36
 
 body, i, centers = "", 0, {}
@@ -52,7 +55,10 @@ for r in rows:
 # Constelação: quais ferramentas se conectam no meu dia a dia (linhas + pulsos)
 EDGES = [("python", "pandas"), ("python", "polars"), ("python", "fastapi"), ("python", "sql"), ("pandas", "polars"),
          ("fastapi", "sql"), ("polars", "rust"), ("java", "spring-boot"), ("spring-boot", "sql"), ("typescript", "fastapi"),
-         ("claude-code", "python"), ("claude-code", "git-cicd"), ("git-cicd", "rust"), ("git-cicd", "spring-boot")]
+         ("claude-code", "python"), ("claude-code", "git-cicd"), ("git-cicd", "rust"), ("git-cicd", "spring-boot"),
+         ("typescript", "javascript"), ("javascript", "html-css"), ("shell", "git-cicd"), ("duckdb", "polars"), ("duckdb", "sql"),
+         ("docker", "fastapi"), ("docker", "git-cicd"), ("python", "langchain"), ("langchain", "langgraph"), ("langchain", "rag"),
+         ("rag", "duckdb"), ("langgraph", "claude-code")]
 const = ""
 for n, (a, b) in enumerate(EDGES):
     (ax, ay), (bx, by) = centers[a], centers[b]
@@ -78,7 +84,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <linearGradient id="tail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CREAM}" stop-opacity="0"/><stop offset="1" stop-color="{CREAM}"/></linearGradient>
 </defs>
 <style>
-.t{{font-family:'Courier New',ui-monospace,monospace;font-weight:900;font-size:14px;fill:{BLUE}}}
+.t{{font-family:'Courier New',ui-monospace,monospace;font-weight:700;font-size:14px;fill:{BLUE}}}
 .fl{{animation:fl 4s ease-in-out infinite}}.c1{{animation:d1 10s ease-in-out infinite alternate}}.c2{{animation:d2 12s ease-in-out infinite alternate}}
 .tw{{animation:tw 4s ease-in-out infinite}}
 .sh{{opacity:0;animation:sh 11s linear infinite}}

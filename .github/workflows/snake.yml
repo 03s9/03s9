@@ -28,9 +28,6 @@ jobs:
         run: python3 scripts/gen_personal.py 03s9 ayame2400 dist
         env:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-      - name: leetcode card
-        continue-on-error: true
-        run: python3 scripts/gen_leetcode.py ayamme dist/leetcode.svg
       - name: bonsai (git-bonsai v1.0.0, pinned; commit handled by the step below)
         continue-on-error: true
         uses: egorthinks/git-bonsai@665258cab3f304cfb33a96fc7bf108cec1f452f3
@@ -53,11 +50,8 @@ jobs:
           python3 scripts/gen_heatmap.py "${{ github.repository_owner }}" dist/heatmap.svg
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: Platane/snk@v3.5.0
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake.svg
+      - name: embed fonts (JetBrains Mono + Space Grotesk)
+        run: python3 scripts/fonts.py dist/*.svg assets/generated/bonsai-scene.svg
       - name: commit generated assets
         run: |
           mkdir -p assets/generated
