@@ -36,7 +36,9 @@ jobs:
           output-dir: assets/generated
       - name: bonsai scene
         continue-on-error: true
-        run: python3 scripts/gen_bonsai_scene.py
+        run: python3 scripts/gen_bonsai_scene.py "${{ github.repository_owner }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: graphs (repos, saved, taste)
         continue-on-error: true
         run: python3 scripts/gen_graphs.py "${{ github.repository_owner }}" 03s9 ayame2400 dist/graphs.svg
