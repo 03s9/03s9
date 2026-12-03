@@ -14,6 +14,8 @@
   <img src="assets/bento.svg" alt="Foco: pipelines de dados e extração de documentos, agentes com LangGraph e LangChain, RAG e LLMs locais, motores nativos em Rust. Stack: Python, SQL, Polars, DuckDB, Rust, Java, TypeScript, JavaScript, FastAPI, Pydantic, Docker, Shell, LangChain, LangGraph, RAG. Agora: explorando motores de dados nativos e mineração de papers do arXiv; aberto a conversar sobre dados, backend e automação com IA." width="100%">
 </picture>
 
+<img src="assets/moodboard.svg" alt="Moodboard: cavalo branco pintado, cavaleiro em arte de dados com glitch e buraco negro azul" width="100%">
+
 ## Site
 
 <a href="https://03s9.github.io/03s9/"><img src="assets/pages-preview.svg" alt="Prévia do GitHub Pages deste perfil (03s9.github.io/03s9). Clique para abrir o site." width="100%"></a>
@@ -24,6 +26,8 @@
   <source media="(max-width: 600px)" srcset="assets/generated/dashboard-mobile.svg">
   <img src="assets/generated/dashboard.svg" alt="Dashboard: linguagens mais usadas, números do GitHub e repositórios salvos" width="100%">
 </picture>
+
+<img src="assets/divider.svg" alt="" width="100%">
 
 ## Atividade recente
 
@@ -48,4 +52,4 @@
 
 <p align="center"><img src="assets/ascii-loop.gif" alt="Animação em arte ASCII" width="507"></p>
 
-<img src="assets/footer.svg" alt="" width="100%">
+<img src="assets/footer.svg" alt="Raios de luz atravessando o oceano: obrigado pela visita" width="100%">
