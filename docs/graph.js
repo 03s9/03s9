@@ -3,7 +3,7 @@
   const cv = document.getElementById('graph'); if (!cv) return;
   const ctx = cv.getContext('2d'), tip = document.getElementById('graph-tip'), msg = document.getElementById('graph-msg');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const C = { blue: '#0032A8', pink: '#FC3B7F', cream: '#FEF1CF' };
+  const C = { blue: '#1E3F8F', pink: '#6FA8FF', cream: '#E6EEFF' };  // nomes antigos, paleta navy
   let W, H, nodes = [], links = [], drag = null, hover = null, alpha = 1;
 
   function size() {

@@ -6,11 +6,12 @@ Sem LASTFM_API_KEY a parte de música é pulada (exit 0). Dados são um snapshot
 import base64, json, os, sys, time, urllib.parse, urllib.request
 from html import escape
 
-BLUE, CREAM, PINK, NAVY = "#0032A8", "#FEF1CF", "#FC3B7F", "#061A63"
+from cardkit import CSS as CARD_CSS, DEFS, fname, winbar
+from palette import ACCENT, BG, INK, LINE, MUTED, SHADOW, SURFACE
 W = 1000
-CSS = f""".h{{font:900 22px 'Courier New',ui-monospace,monospace;fill:{BLUE};letter-spacing:2px}}
-.t{{font:700 13px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}.s{{font-size:11px;font-weight:400}}
-.n{{font:900 34px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}.l{{font:700 12px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}
+CSS = f""".h{{font:900 18px 'Courier New',ui-monospace,monospace;fill:{INK};letter-spacing:2px}}
+.t{{font:700 13px 'Courier New',ui-monospace,monospace;fill:{INK}}}.s{{font-size:11px;font-weight:400}}
+.n{{font:900 34px 'Courier New',ui-monospace,monospace;fill:{INK}}}.l{{font:700 12px 'Courier New',ui-monospace,monospace;fill:{INK}}}
 .cv{{animation:fl 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
 @keyframes fl{{0%,100%{{transform:translateY(0) rotate(0)}}50%{{transform:translateY(-5px) rotate(1.5deg)}}}}
 .disc{{animation:sp 9s linear infinite;transform-box:fill-box;transform-origin:center}}
@@ -42,11 +43,18 @@ def trunc(s, n):
     return s if len(s) <= n else s[:n - 1] + "…"
 
 
+_n = iter(range(100))
+
+
 def card(x, y, w, h, title, inner):
-    return (f'<rect x="{x+8}" y="{y+8}" width="{w}" height="{h}" rx="10" fill="{BLUE}"/>'
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{CREAM}" stroke="{BLUE}" stroke-width="3"/>'
-            f'<text x="{x+24}" y="{y+36}" class="h">{escape(title)}</text>'
-            f'<rect x="{x+24}" y="{y+46}" width="48" height="4" fill="{BLUE}"/>{inner}')
+    """Janela webcore: barra de título com o nome em arquivo + título pixel; conteúdo começa em y+66."""
+    k = next(_n)
+    return (f'<rect x="{x+8}" y="{y+8}" width="{w}" height="{h}" rx="10" fill="{SHADOW}"/>'
+            f'<clipPath id="pc{k}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10"/></clipPath>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="url(#cface)"/>'
+            f'<g clip-path="url(#pc{k})">{winbar(x, y, w, fname(title, k), k)}</g>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="none" stroke="{LINE}" stroke-width="2"/>'
+            f'<text x="{x + w - 24}" y="{y + 54}" text-anchor="end" class="h">{escape(title)}</text>{inner}')
 
 
 def covers(items, x0, y0, cw, ch, gap, uid):
@@ -56,11 +64,11 @@ def covers(items, x0, y0, cw, ch, gap, uid):
         x = x0 + i * (cw + gap)
         cid = f"{uid}{i}"
         art = (f'<image href="{it["img"]}" width="{cw}" height="{ch}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})"/>'
-               if it["img"] else f'<rect width="{cw}" height="{ch}" rx="6" fill="{PINK}"/>')
+               if it["img"] else f'<rect width="{cw}" height="{ch}" rx="6" fill="{LINE}"/>')
         out += (f'<g transform="translate({x} {y0})"><clipPath id="{cid}"><rect width="{cw}" height="{ch}" rx="6"/></clipPath>'
                 f'<g class="cv" style="animation-delay:-{i*0.8:.1f}s;animation-duration:{4+i%3*0.5}s">'
-                f'<rect x="4" y="4" width="{cw}" height="{ch}" rx="6" fill="{BLUE}"/>{art}'
-                f'<rect width="{cw}" height="{ch}" rx="6" fill="none" stroke="{BLUE}" stroke-width="2.5"/></g>'
+                f'<rect x="4" y="4" width="{cw}" height="{ch}" rx="6" fill="{SHADOW}"/>{art}'
+                f'<rect width="{cw}" height="{ch}" rx="6" fill="none" stroke="{LINE}" stroke-width="2"/></g>'
                 f'<text x="0" y="{ch+22}" class="t">{escape(trunc(it["title"], max(8, cw // 8)))}</text>'
                 f'<text x="0" y="{ch+38}" class="t s">{escape(it["sub"])}</text></g>')
     return out
@@ -68,7 +76,7 @@ def covers(items, x0, y0, cw, ch, gap, uid):
 
 def wrap(h, body, label):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-label="{escape(label)}">'
-            f'<title>{escape(label)}</title><style>{CSS}</style><rect width="{W}" height="{h}" rx="12" fill="{PINK}"/>{body}</svg>\n')
+            f'<title>{escape(label)}</title><defs>{DEFS}</defs><style>{CARD_CSS}\n{CSS}</style><rect width="{W}" height="{h}" rx="12" fill="{BG}"/>{body}</svg>\n')
 
 
 def render_anilist(d):
@@ -110,12 +118,12 @@ def render_music(user, tracks, artists):
             + "".join(f'<circle cx="100" cy="100" r="{r}" fill="none" stroke="#333" stroke-width="1"/>' for r in (86, 74, 62, 50))
             + '<clipPath id="lbl"><circle cx="100" cy="100" r="38"/></clipPath>'
             + (f'<image href="{first["img"]}" x="62" y="62" width="76" height="76" preserveAspectRatio="xMidYMid slice" clip-path="url(#lbl)"/>'
-               if first and first["img"] else f'<circle cx="100" cy="100" r="38" fill="{PINK}"/>')
-            + f'<circle cx="100" cy="100" r="4" fill="{CREAM}"/></g></g>')
-    bars = "".join(f'<rect class="bar" aria-hidden="true" x="{44 + i * 10}" y="300" width="6" height="40" fill="{BLUE}" '
+               if first and first["img"] else f'<circle cx="100" cy="100" r="38" fill="{ACCENT}"/>')
+            + f'<circle cx="100" cy="100" r="4" fill="{BG}"/></g></g>')
+    bars = "".join(f'<rect class="bar" aria-hidden="true" x="{44 + i * 10}" y="300" width="6" height="40" fill="{ACCENT}" '
                    f'style="animation-duration:{0.5 + (i * 37 % 7) / 10:.1f}s;animation-delay:-{(i * 13 % 9) / 10:.1f}s"/>' for i in range(20))
     rows = f'<text x="270" y="96" class="t">#  ARTISTA — FAIXA</text><text x="760" y="96" class="t">ÁLBUM · QUANDO</text>'
-    rows += f'<rect x="270" y="104" width="680" height="2" fill="{BLUE}"/>'
+    rows += f'<rect x="270" y="104" width="680" height="2" fill="{LINE}"/>'
     for i, t in enumerate(tracks[:5]):
         yy = 134 + i * 40
         rows += (f'<text x="270" y="{yy}" class="t">{i+1:02d} {escape(trunc(t["artist"] + " — " + t["name"], 52))}</text>'
@@ -125,8 +133,8 @@ def render_music(user, tracks, artists):
     for i, a in enumerate(artists[:5]):
         yy = 462 + i * 34
         tb += (f'<text x="44" y="{yy+14}" class="t">{escape(trunc(a["name"], 22))}</text>'
-               f'<rect x="300" y="{yy}" width="560" height="16" rx="4" fill="{BLUE}" fill-opacity=".15"/>'
-               f'<rect x="300" y="{yy}" width="{max(6, round(a["plays"] / top * 560))}" height="16" rx="4" fill="{PINK if i % 2 else BLUE}"/>'
+               f'<rect x="300" y="{yy}" width="560" height="16" rx="4" fill="{LINE}" fill-opacity=".55"/>'
+               f'<rect x="300" y="{yy}" width="{max(6, round(a["plays"] / top * 560))}" height="16" rx="4" fill="{MUTED if i % 2 else ACCENT}"/>'
                f'<text x="872" y="{yy+13}" class="t s">{a["plays"]:,}</text>')
     n = max(len(artists[:5]), 1)
     H = 390 + 76 + n * 34 + 30

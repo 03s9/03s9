@@ -10,7 +10,7 @@ from html import escape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import graphkit as gk
 
-BLUE, CREAM, PINK = gk.BLUE, gk.CREAM, gk.PINK
+from palette import ACCENT, BG, INK, LINE, SHADOW, SURFACE
 W = 1000
 TOKEN = os.environ.get("GH_TOKEN", "")
 
@@ -97,9 +97,9 @@ def music_graph(user, key):
 
 
 def card(y, h, title, body):
-    return (f'<rect x="28" y="{y + 8}" width="960" height="{h}" rx="10" fill="{BLUE}"/>'
-            f'<rect x="20" y="{y}" width="960" height="{h}" rx="10" fill="{CREAM}" stroke="{BLUE}" stroke-width="3"/>'
-            f'<text x="44" y="{y + 36}" class="h">{escape(title)}</text><rect x="44" y="{y + 46}" width="48" height="4" fill="{BLUE}"/>{body}')
+    return (f'<rect x="28" y="{y + 8}" width="960" height="{h}" rx="10" fill="{SHADOW}"/>'
+            f'<rect x="20" y="{y}" width="960" height="{h}" rx="10" fill="{SURFACE}" stroke="{LINE}" stroke-width="2"/>'
+            f'<text x="44" y="{y + 36}" class="h">{escape(title)}</text><rect x="44" y="{y + 46}" width="48" height="4" fill="{ACCENT}"/>{body}')
 
 
 def main(gh_user, al_user, lf_user, out):
@@ -115,12 +115,12 @@ def main(gh_user, al_user, lf_user, out):
     body += card(y3, CH, "MAPA DE GOSTOS · ANIME/MANGÁ + MÚSICA",
                  gk.render(a_n, a_e, 40, y3 + 70, 440, CH - 70, seed=7)
                  + gk.render(m_n, m_e, 520, y3 + 70, 440, CH - 70, seed=11)
-                 + f'<rect x="498" y="{y3 + 64}" width="2" height="{CH - 80}" fill="{BLUE}" fill-opacity=".25"/>')
+                 + f'<rect x="498" y="{y3 + 64}" width="2" height="{CH - 80}" fill="{LINE}"/>')
     H = y3 + CH + 28
     label = "Grafos: repositórios e linguagens, repositórios salvos por linguagem e mapa de gostos de anime, mangá e música"
-    css = gk.CSS + f".h{{font:900 22px 'Courier New',ui-monospace,monospace;fill:{BLUE};letter-spacing:2px}}"
+    css = gk.CSS + f".h{{font:900 22px 'Courier New',ui-monospace,monospace;fill:{INK};letter-spacing:2px}}"
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label)}">'
-           f'<title>{escape(label)}</title><style>{css}</style><rect width="{W}" height="{H}" rx="12" fill="{PINK}"/>{body}</svg>\n')
+           f'<title>{escape(label)}</title><style>{css}</style><rect width="{W}" height="{H}" rx="12" fill="{BG}"/>{body}</svg>\n')
     open(out, "w", encoding="utf-8").write(svg)
     print("ok", out, f"{W}x{H}", len(svg) // 1024, "KB", {"repos": len(r_n), "saved": len(s_n), "anime": len(a_n), "music": len(m_n)})
 

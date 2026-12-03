@@ -19,7 +19,7 @@ com ênfase no front-end. Serve de base para criar skills reutilizáveis (ver se
 | Dashboard (linguagens, números, salvos) | `assets/generated/dashboard.svg` | SVG gerado por Python + GitHub Actions |
 | Seção pessoal (AniList + Last.fm) | `assets/generated/anilist.svg`, `music.svg` | SVG gerado por `scripts/gen_personal.py` (capas embutidas, capas flutuando, vinil girando) |
 | Bonsai pixel art do histórico | `assets/generated/bonsai*.{svg,png,gif}` | action de terceiros `egorthinks/git-bonsai` (fixada por SHA `665258c`), `commit: false` |
-| Cena do bonsai (balança, pétalas, lua) | `assets/generated/bonsai-scene.svg` | `scripts/gen_bonsai_scene.py` recorta o PNG do git-bonsai e anima |
+| Cena do bonsai (árvore balança, vaso parado, card com números) | `assets/generated/bonsai-scene.svg` | `scripts/gen_bonsai_scene.py`: recorte automático pela transparência do `bonsai.png` (`scripts/pngread.py`), contribuições/sequência via GraphQL |
 | Grafos de dados (repos×linguagens, salvos, gostos) | `assets/generated/graphs.svg` | `scripts/graphkit.py` (layout de forças) + `gen_graphs.py` |
 | Constelação da stack (linhas + pulsos) | `assets/badges-sky.svg` | `scripts/gen_sky_badges.py` |
 | Grafo interativo (arrastar, hover) | `docs/graph.js` | canvas + API do GitHub, Pages |
@@ -28,7 +28,9 @@ com ênfase no front-end. Serve de base para criar skills reutilizáveis (ver se
 | Versões mobile (<=600px) | `assets/bento-mobile.svg`, `assets/generated/dashboard-mobile.svg` | `<picture><source media="(max-width: 600px)">` — NÃO verificado no GitHub |
 | Terminal interativo (site) | `docs/terminal.js` | comandos help/whoami/ls/cat gostos/now/contact |
 | Seção Sobre + botões | `assets/btn-*.svg` | SVG + `<a>` |
-| Cobra de contribuições | `assets/generated/snake.svg` | `Platane/snk` + GitHub Actions |
+| Cards animados (flutuam, brilho, faíscas) | `about.svg`, `bento*.svg`, dashboard, atividade | `scripts/cardkit.py` + `gen_cards.py` |
+| Dropdown "Pessoal & gostos" | `assets/personal-toggle.svg` | `<details><summary><picture>` (`<picture>` evita o link automático do GitHub) |
+| Prévia do site Pages | `assets/pages-preview.svg` | `scripts/gen_pages_preview.py <print.jpg>` |
 | GIF ASCII | `assets/ascii-loop.gif` | GIF |
 | Rodapé xadrez | `assets/footer.svg` | SVG com `<pattern>` |
 | Site interativo | `docs/` | HTML + CSS + JS (canvas), sem build |
@@ -39,7 +41,27 @@ Linha do tempo (PRs em `03s9/03s9`): #1 design system OUTLOUD · #2 Hermes + GIF
 
 ---
 
-## 2. Design system OUTLOUD (tokens)
+## 2. Design system
+
+**Estética (2026-12-03): webcore / Y2K / PS1-PS2** sobre a paleta navy: títulos em Silkscreen (pixel), janelas com
+barra de título Win98 e nome de arquivo (`cardkit.winbar`), "03S9" cromado (`#chrome`), scanlines de CRT nas fotos (`#scan`),
+boot com torres (`boot.svg`), botões 88x31 (`webbuttons.svg`), letreiro no rodapé e cartão de memória no dropdown.
+
+**Atual (2026-12-02): navy 60-30-10**, amostrado das fotos do perfil. Fonte única: `scripts/palette.py`
+(todo gerador importa por papel). Medido nas imagens renderizadas: ~64% fundo, ~30% superfície, ~7% destaque.
+
+| Papel | Hex | Uso |
+|---|---|---|
+| `BG` | `#040C24` | fundo das cenas (60%) |
+| `SURFACE` | `#0B1D4A` | face dos cards (degradê até `BG`), pílulas (30%) |
+| `ACCENT` | `#6FA8FF` | barras, cursor, ícones, destaques (10%) |
+| `INK` / `MUTED` | `#E6EEFF` / `#A9BCE0` | texto principal / secundário |
+| `LINE` / `SHADOW` / `DEEP` | `#1E3F8F` / `#01061A` / `#020818` | bordas, sombras, topo dos degradês |
+
+Fotos em `assets/img/` (embutidas em base64 pelos SVGs estáticos de `gen_cards.py`).
+`music.svg` e `graphs.svg` dependem do Last.fm; enquanto a chave dá 403 foram recoloridos uma vez à mão.
+
+### Histórico: OUTLOUD (rosa/creme/azul, até 2026-12-02)
 
 Fonte: `DESIGN_SYSTEM_PLAN.md` (plano validado). Proporção 60-30-10.
 
@@ -55,8 +77,10 @@ Fonte: `DESIGN_SYSTEM_PLAN.md` (plano validado). Proporção 60-30-10.
 - azul sobre creme = **9,25:1** (AAA) → texto pequeno e corpo.
 - Nunca usar creme em texto pequeno sobre rosa (ex.: a dica "mova o mouse" foi movida para a faixa azul-marinho por isso).
 
-**Tipografia:** pilha monoespaçada segura `'Courier New', ui-monospace, monospace`, peso 800–900 (estilo pixel/Y2K).
-Fontes web não carregam dentro de SVG em `<img>`, então não adianta declarar `@font-face` externo.
+**Tipografia:** família `'S9'` embutida em base64 por `scripts/fonts.py` (SVG em `<img>` não baixa fonte externa):
+JetBrains Mono 400 (<600) e 700 (600–799), Space Grotesk 700 (>=800, títulos). Os geradores ainda escrevem
+`'Courier New', ui-monospace, monospace`; o `fonts.py` troca a pilha e é idempotente (roda no CI antes do commit).
+JetBrains Mono tem o mesmo avanço 0.6em do Courier, então larguras calculadas continuam valendo.
 
 **Linguagem visual:** cards creme com borda azul 2,5–3px e **sombra deslocada sólida** (retângulo azul atrás, offset 3–8px),
 cantos 8–10px, botões retangulares (`rx=4`), título com sublinhado curto azul.
@@ -158,10 +182,11 @@ Sem serviço externo (o `github-readme-stats` público deu 503 e mostrava só um
 ## 5. Pipeline de assets gerados
 
 `.github/workflows/snake.yml` (diário 03:00 UTC, em push que altera o próprio workflow e manual):
-1. `actions/checkout@v4`
-2. gera `dist/dashboard.svg` (**antes** do snk — ver armadilhas)
-3. `Platane/snk@v3.5.0` gera `dist/snake.svg`
+1. `actions/checkout@v5`
+2. geradores (`dashboard`, `personal`, `bonsai` + cena, `graphs`, `activity`, `heatmap`) escrevem em `dist/`
+3. `scripts/fonts.py` embute as fontes
 4. copia `dist/*.svg` para `assets/generated/` e faz commit/push do bot na `main` se houver diferença.
+A cobra (`Platane/snk`) e o card do LeetCode foram removidos em 2026-12-02 (PR #23).
 
 O README referencia caminhos **relativos** (`assets/generated/*.svg`). Antes disso, as imagens vinham da branch `output`
 (deploy com `crazy-max/ghaction-github-pages`), o que causou o incidente 1.
@@ -198,16 +223,18 @@ O README referencia caminhos **relativos** (`assets/generated/*.svg`). Antes dis
 ## 8. Estrutura final do repositório
 
 ```
-.github/workflows/snake.yml     # gera dashboard + cobra, commit do bot
+.github/workflows/snake.yml     # gera os SVGs dinâmicos, commit do bot (nome histórico)
 assets/
   header.svg bento.svg footer.svg ascii-loop.gif
-  badges/*.svg                  # fonte dos 11 badges individuais
+  badges/*.svg                  # fonte dos 19 badges individuais
+  fonts/*.woff2                 # fontes embutidas por scripts/fonts.py
   badges-sky.svg                # cena composta (gerada)
-  generated/                    # gerado pelo workflow (snake, dashboard)
+  generated/                    # gerado pelo workflow (dashboard, atividade, pessoal, bonsai...)
 docs/
   index.html style.css main.js hermes.png .nojekyll   # site Pages
   INCIDENTS.md PROJECT_HISTORY.md
-scripts/gen_dashboard.py gen_sky_badges.py gen_personal.py graphkit.py gen_graphs.py gen_bonsai_scene.py gen_activity.py gen_heatmap.py gen_bento_mobile.py
+scripts/gen_dashboard.py gen_sky_badges.py gen_personal.py graphkit.py gen_graphs.py gen_bonsai_scene.py gen_activity.py gen_heatmap.py gen_cards.py
+        cardkit.py fonts.py pngread.py gen_pages_preview.py
 README.md
 ```
 Observação: o `docs/` é também a raiz publicada pelo Pages (`INCIDENTS.md` fica acessível como texto).

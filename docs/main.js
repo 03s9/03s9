@@ -22,7 +22,7 @@
 
   function frame(t) {
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#FEF1CF';
+    ctx.fillStyle = '#E6EEFF';
     for (const s of stars) {
       const dx = s.x - mouse.x, dy = s.y - mouse.y, d = Math.hypot(dx, dy);
       if (d < 90 && !reduce) { s.x += dx / d * 2.2; s.y += dy / d * 2.2; }
@@ -39,7 +39,7 @@
         m.x += 9; m.y += 3.6; m.life -= .018;
       }
       shoot = shoot.filter(m => m.life > 0);
-      ctx.strokeStyle = '#FEF1CF'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+      ctx.strokeStyle = '#E6EEFF'; ctx.lineWidth = 2; ctx.lineCap = 'round';
       for (const b of birds) {
         b.x += b.v; if (b.x > w + 20) b.x = -20;
         const f = Math.sin(t / 140 + b.p * 2) * 6 * b.s;
