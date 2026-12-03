@@ -41,7 +41,23 @@ Linha do tempo (PRs em `03s9/03s9`): #1 design system OUTLOUD · #2 Hermes + GIF
 
 ---
 
-## 2. Design system OUTLOUD (tokens)
+## 2. Design system
+
+**Atual (2026-12-02): navy 60-30-10**, amostrado das fotos do perfil. Fonte única: `scripts/palette.py`
+(todo gerador importa por papel). Medido nas imagens renderizadas: ~64% fundo, ~30% superfície, ~7% destaque.
+
+| Papel | Hex | Uso |
+|---|---|---|
+| `BG` | `#040C24` | fundo das cenas (60%) |
+| `SURFACE` | `#0B1D4A` | face dos cards (degradê até `BG`), pílulas (30%) |
+| `ACCENT` | `#6FA8FF` | barras, cursor, ícones, destaques (10%) |
+| `INK` / `MUTED` | `#E6EEFF` / `#A9BCE0` | texto principal / secundário |
+| `LINE` / `SHADOW` / `DEEP` | `#1E3F8F` / `#01061A` / `#020818` | bordas, sombras, topo dos degradês |
+
+Fotos em `assets/img/` (embutidas em base64 pelos SVGs estáticos de `gen_cards.py`).
+`music.svg` e `graphs.svg` dependem do Last.fm; enquanto a chave dá 403 foram recoloridos uma vez à mão.
+
+### Histórico: OUTLOUD (rosa/creme/azul, até 2026-12-02)
 
 Fonte: `DESIGN_SYSTEM_PLAN.md` (plano validado). Proporção 60-30-10.
 
