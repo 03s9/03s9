@@ -43,6 +43,10 @@ Linha do tempo (PRs em `03s9/03s9`): #1 design system OUTLOUD · #2 Hermes + GIF
 
 ## 2. Design system
 
+**Estética (2026-12-03): webcore / Y2K / PS1-PS2** sobre a paleta navy: títulos em Silkscreen (pixel), janelas com
+barra de título Win98 e nome de arquivo (`cardkit.winbar`), "03S9" cromado (`#chrome`), scanlines de CRT nas fotos (`#scan`),
+boot com torres (`boot.svg`), botões 88x31 (`webbuttons.svg`), letreiro no rodapé e cartão de memória no dropdown.
+
 **Atual (2026-12-02): navy 60-30-10**, amostrado das fotos do perfil. Fonte única: `scripts/palette.py`
 (todo gerador importa por papel). Medido nas imagens renderizadas: ~64% fundo, ~30% superfície, ~7% destaque.
 

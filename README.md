@@ -1,3 +1,5 @@
+<img src="assets/boot.svg" alt="Tela de boot estilo console dos anos 2000: torres azuis, 03S9 SYSTEM e PRESS START piscando" width="100%">
+
 <a href="https://github.com/03s9?tab=repositories"><img src="assets/header.svg" alt="03S9 — Vitor Góngora: data engineering, backend e AI tooling. Clique para explorar os repositórios." width="100%"></a>
 
 <img src="assets/badges-sky.svg" alt="Stack: Python, Rust, SQL, Java, TypeScript, JavaScript, Shell, HTML/CSS, Polars, Pandas, DuckDB, FastAPI, Spring Boot, Docker, LangChain, LangGraph, RAG, Claude Code, Git CI/CD" width="100%">
@@ -51,5 +53,7 @@
 <sub>árvore gerada por <a href="https://github.com/egorthinks/git-bonsai">git-bonsai</a> · <a href="https://03s9.github.io/03s9/">grafos interativos no site</a></sub>
 
 <p align="center"><img src="assets/ascii-loop.gif" alt="Animação em arte ASCII" width="507"></p>
+
+<img src="assets/webbuttons.svg" alt="Botões 88x31 da web antiga: Python powered, Rust inside, SQL 4 life, Claude Code, Y2K ready, open source" width="100%">
 
 <img src="assets/footer.svg" alt="Raios de luz atravessando o oceano: obrigado pela visita" width="100%">
