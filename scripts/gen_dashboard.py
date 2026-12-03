@@ -9,7 +9,7 @@ from cardkit import card, frame
 
 USER, OUT = sys.argv[1], sys.argv[2]
 TOKEN = os.environ.get("GH_TOKEN", "")
-BLUE, CREAM, PINK = "#0032A8", "#FEF1CF", "#FC3B7F"
+from palette import ACCENT, INK, LINE, MUTED
 
 
 def api(path):
@@ -53,8 +53,8 @@ b1 = ""
 for i, (name, v) in enumerate(top):
     yy = 100 + i * 42; pct = v / total * 100; bw = max(4, round(pct / 100 * 250))
     b1 += (f'<text x="44" y="{yy+14}" class="t">{escape(name)}</text>'
-           f'<rect x="170" y="{yy}" width="250" height="18" rx="4" fill="{BLUE}" fill-opacity=".15"/>'
-           f'<rect class="gr" x="170" y="{yy}" width="{bw}" height="18" rx="4" fill="{PINK if i % 2 else BLUE}"/>'
+           f'<rect x="170" y="{yy}" width="250" height="18" rx="4" fill="{LINE}" fill-opacity=".55"/>'
+           f'<rect class="gr" x="170" y="{yy}" width="{bw}" height="18" rx="4" fill="{MUTED if i % 2 else ACCENT}"/>'
            f'<text x="432" y="{yy+14}" class="t">{pct:.0f}%</text>')
 b2 = ""
 for i, (lab, v) in enumerate(nums):
@@ -68,8 +68,8 @@ for i, s in enumerate(starred):
            f'<text x="860" y="{yy}" class="t">{s["stargazers_count"]:,} ★</text>')
 H = 438 + max(len(starred), 1) * 30 + 30
 LABEL = "Dashboard: linguagens mais usadas, números do GitHub e repositórios salvos"
-CSS = (f".h{{font:900 24px 'Courier New',ui-monospace,monospace;fill:{BLUE};letter-spacing:2px}}.t{{font:700 15px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}"
-       f".s{{font-size:13px}}.n{{font:900 40px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}")
+CSS = (f".h{{font:900 24px 'Courier New',ui-monospace,monospace;fill:{INK};letter-spacing:2px}}.t{{font:700 15px 'Courier New',ui-monospace,monospace;fill:{INK}}}"
+       f".s{{font-size:13px}}.n{{font:900 40px 'Courier New',ui-monospace,monospace;fill:{INK}}}")
 svg = frame(1000, H, LABEL, "Dashboard de status", CSS,
             card(20, 20, 470, 300, "LINGUAGENS", b1, 0) + card(510, 20, 470, 300, "NÚMEROS", b2, 1)
             + card(20, 340, 960, H - 372, "SALVOS", b3, 2))
@@ -82,8 +82,8 @@ mb1 = ""
 for i, (name, v) in enumerate(top):
     yy = 96 + i * 44; pct = v / total * 100; bw = max(4, round(pct / 100 * 300))
     mb1 += (f'<text x="44" y="{yy+15}" class="t">{escape(name)}</text>'
-            f'<rect x="170" y="{yy}" width="300" height="20" rx="4" fill="{BLUE}" fill-opacity=".15"/>'
-            f'<rect class="gr" x="170" y="{yy}" width="{bw}" height="20" rx="4" fill="{PINK if i % 2 else BLUE}"/>'
+            f'<rect x="170" y="{yy}" width="300" height="20" rx="4" fill="{LINE}" fill-opacity=".55"/>'
+            f'<rect class="gr" x="170" y="{yy}" width="{bw}" height="20" rx="4" fill="{MUTED if i % 2 else ACCENT}"/>'
             f'<text x="484" y="{yy+15}" class="t">{pct:.0f}%</text>')
 h1 = 96 + max(len(top), 1) * 44 + 16
 mb2 = ""
