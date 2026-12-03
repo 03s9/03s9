@@ -29,6 +29,7 @@ def badge(b, i, x, y):
 <g class="fl" style="animation-duration:{dur}s;animation-delay:{d}s">
 <rect x="11" y="19" width="{w-16}" height="38" rx="19" fill="{SHADOW}"/>
 <rect x="8" y="16" width="{w-16}" height="38" rx="19" fill="{SURFACE}" stroke="{LINE}" stroke-width="2"/>
+<rect x="12" y="18" width="{w-24}" height="15" rx="7.5" fill="url(#gloss)"/>
 <g transform="translate(24 24) scale(1.0833)" fill="{ACCENT}"><path d="{b['path']}"/></g>
 <text class="t" x="56" y="40">{b['label']}</text></g></g>'''
 
@@ -78,6 +79,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <title>{label}</title>
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{DEEP}"/><stop offset=".6" stop-color="{BG}"/><stop offset="1" stop-color="{SURFACE}"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".32"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 <linearGradient id="tail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{INK}" stop-opacity="0"/><stop offset="1" stop-color="{INK}"/></linearGradient>
 </defs>
 <style>

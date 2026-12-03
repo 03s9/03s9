@@ -21,7 +21,7 @@ def level(n):
     return 0 if n == 0 else 1 if n <= mx * .25 else 2 if n <= mx * .5 else 3 if n <= mx * .8 else 4
 
 
-CS, G, X0, Y0 = 13, 4, 44, 100
+CS, G, X0, Y0 = 13, 4, 44, 118
 cells, months, last = "", "", None
 for wi, w in enumerate(weeks):
     for d in w["contributionDays"]:

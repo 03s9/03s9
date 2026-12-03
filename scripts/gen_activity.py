@@ -63,10 +63,10 @@ for e in api(f"/users/{USER}/events/public?per_page=100"):
     if len(rows) >= 7:
         break
 
-H = 96 + max(len(rows), 1) * 40 + 20
+H = 110 + max(len(rows), 1) * 40 + 20
 body = ""
 for i, (kind, title, repo, t) in enumerate(rows):
-    y = 100 + i * 40
+    y = 116 + i * 40
     body += (f'<rect x="44" y="{y-15}" width="{70 if kind == "COMMIT" else 36}" height="22" rx="4" fill="{ACCENT if kind == "PR" else LINE}"/>'
              f'<text x="{49}" y="{y}" class="{"k kp" if kind == "PR" else "k"}">{kind}</text>'
              f'<text x="{128 if kind == "COMMIT" else 94}" y="{y}" class="t">{escape(trunc(title, 52))}</text>'

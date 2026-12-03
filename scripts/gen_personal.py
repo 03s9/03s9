@@ -6,9 +6,10 @@ Sem LASTFM_API_KEY a parte de música é pulada (exit 0). Dados são um snapshot
 import base64, json, os, sys, time, urllib.parse, urllib.request
 from html import escape
 
+from cardkit import CSS as CARD_CSS, DEFS, fname, winbar
 from palette import ACCENT, BG, INK, LINE, MUTED, SHADOW, SURFACE
 W = 1000
-CSS = f""".h{{font:900 22px 'Courier New',ui-monospace,monospace;fill:{INK};letter-spacing:2px}}
+CSS = f""".h{{font:900 18px 'Courier New',ui-monospace,monospace;fill:{INK};letter-spacing:2px}}
 .t{{font:700 13px 'Courier New',ui-monospace,monospace;fill:{INK}}}.s{{font-size:11px;font-weight:400}}
 .n{{font:900 34px 'Courier New',ui-monospace,monospace;fill:{INK}}}.l{{font:700 12px 'Courier New',ui-monospace,monospace;fill:{INK}}}
 .cv{{animation:fl 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
@@ -42,11 +43,18 @@ def trunc(s, n):
     return s if len(s) <= n else s[:n - 1] + "…"
 
 
+_n = iter(range(100))
+
+
 def card(x, y, w, h, title, inner):
+    """Janela webcore: barra de título com o nome em arquivo + título pixel; conteúdo começa em y+66."""
+    k = next(_n)
     return (f'<rect x="{x+8}" y="{y+8}" width="{w}" height="{h}" rx="10" fill="{SHADOW}"/>'
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{SURFACE}" stroke="{LINE}" stroke-width="2"/>'
-            f'<text x="{x+24}" y="{y+36}" class="h">{escape(title)}</text>'
-            f'<rect x="{x+24}" y="{y+46}" width="48" height="4" fill="{ACCENT}"/>{inner}')
+            f'<clipPath id="pc{k}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10"/></clipPath>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="url(#cface)"/>'
+            f'<g clip-path="url(#pc{k})">{winbar(x, y, w, fname(title, k), k)}</g>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="none" stroke="{LINE}" stroke-width="2"/>'
+            f'<text x="{x + w - 24}" y="{y + 54}" text-anchor="end" class="h">{escape(title)}</text>{inner}')
 
 
 def covers(items, x0, y0, cw, ch, gap, uid):
@@ -68,7 +76,7 @@ def covers(items, x0, y0, cw, ch, gap, uid):
 
 def wrap(h, body, label):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-label="{escape(label)}">'
-            f'<title>{escape(label)}</title><style>{CSS}</style><rect width="{W}" height="{h}" rx="12" fill="{BG}"/>{body}</svg>\n')
+            f'<title>{escape(label)}</title><defs>{DEFS}</defs><style>{CARD_CSS}\n{CSS}</style><rect width="{W}" height="{h}" rx="12" fill="{BG}"/>{body}</svg>\n')
 
 
 def render_anilist(d):

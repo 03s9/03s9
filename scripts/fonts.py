@@ -1,7 +1,7 @@
 """Embute as fontes do perfil (base64) nos SVGs: GitHub serve SVG via <img>, que não baixa webfonts.
 
 Família 'S9': peso <600 = JetBrains Mono Regular, 600-799 = JetBrains Mono Bold (mesmo avanço 0.6em do
-Courier, layouts intactos), >=800 = Space Grotesk (títulos). Idempotente: re-embute trocando o bloco anterior.
+Courier, layouts intactos), >=800 = Silkscreen (títulos pixel, estética PS1/Y2K). Idempotente: re-embute trocando o bloco anterior.
 
 Uso: python3 scripts/fonts.py arquivo.svg [...]
 """
@@ -24,7 +24,7 @@ def embed(svg: str) -> str:
     if "<text" not in svg:
         return svg
     css = (_face("jetbrains-mono-400.woff2", "100 599") + _face("jetbrains-mono-700.woff2", "600 799")
-           + _face("space-grotesk-700.woff2", "800 1000"))
+           + _face("silkscreen-700.woff2", "800 1000"))
     return re.sub(r"(<svg\b[^>]*>)", lambda m: m.group(1) + f"<style>{css}</style>", svg, count=1)
 
 

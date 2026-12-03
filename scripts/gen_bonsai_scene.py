@@ -75,8 +75,8 @@ st = stats()
 lines = [("cresce com o meu", "t"), ("histórico no GitHub", "t")]
 if st:
     lines += [(f"{st[0]:,}".replace(",", ".") + " contribuições/12m", "t n"), (f"sequência: {st[1]} d · recorde {st[2]} d", "t n")]
-body = "".join(f'<text x="48" y="{106 + i * 28}" class="{c}">{t}</text>' for i, (t, c) in enumerate(lines))
-info = card(24, 24, 330, 72 + len(lines) * 28, "BONSAI", body, 0, 10, 40, 50)
+body = "".join(f'<text x="48" y="{120 + i * 28}" class="{c}">{t}</text>' for i, (t, c) in enumerate(lines))
+info = card(24, 24, 330, 86 + len(lines) * 28, "BONSAI", body, 0, 10, 40, 50)
 
 stars = "".join(
     f'<circle class="tw" style="animation-delay:-{rnd.uniform(0, 5):.1f}s;animation-duration:{rnd.uniform(3, 6):.1f}s" '
