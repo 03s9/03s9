@@ -1,3 +1,4 @@
+import { ProjectHall } from "@/components/ProjectHall";
 import { SceneLoader } from "@/components/SceneLoader";
 import { Terminal } from "@/components/Terminal";
 import { getRepos, type Repo } from "@/lib/github";
@@ -88,7 +89,13 @@ export default async function Page() {
 
         <section id="projetos">
           <h2>Projetos</h2>
-          <Projects repos={repos} />
+          {repos?.length ? (
+            <ProjectHall repos={repos}>
+              <Projects repos={repos} />
+            </ProjectHall>
+          ) : (
+            <Projects repos={repos} />
+          )}
         </section>
 
         <section id="terminal">

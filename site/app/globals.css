@@ -6,7 +6,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--navy); color: var(--cream); font-family: var(--mono), ui-monospace, monospace; }
+body { margin: 0; overflow-x: clip; background: var(--navy); color: var(--cream); font-family: var(--mono), ui-monospace, monospace; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--display), sans-serif; }
@@ -92,4 +92,27 @@ h2 { margin: 0 0 16px; font-size: 32px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+/* project hall: tall scroll track with a sticky full-viewport stage */
+.hall { position: relative; margin: 0 calc(50% - 50vw); }
+.hall-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.hall-card {
+  position: absolute; left: clamp(16px, 4vw, 48px); bottom: clamp(16px, 6vh, 56px); width: min(380px, calc(100% - 32px));
+  display: flex; flex-direction: column; gap: 8px; padding: 18px 20px;
+  border: 3px solid var(--blue); border-radius: 10px; background: var(--cream); color: var(--blue); box-shadow: 6px 6px 0 var(--pink);
+}
+.hall-card h3 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+.hall-card p { margin: 0; font-size: 14px; line-height: 1.5; }
+.hall-card small { font-weight: 800; font-variant-numeric: tabular-nums; }
+.hall-card .btn { align-self: flex-start; margin: 6px 0 0; background: var(--blue); color: var(--cream); }
+.hall-count { font-weight: 800; letter-spacing: 0.2em; color: var(--pink); }
+.hall-dots { position: absolute; right: clamp(12px, 3vw, 40px); top: 50%; transform: translateY(-50%); margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.hall-dots a { display: grid; place-items: center; width: 28px; height: 28px; font-size: 0; }
+.hall-dots a::after { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--cream); }
+.hall-dots .on a::after { background: var(--pink); border-color: var(--pink); }
+.hall-hint { position: absolute; top: 60px; left: 16px; right: 56px; margin: 0; text-align: center; font-size: 12px; opacity: 0.75; }
+@media (max-width: 800px) {
+  .hall-card { bottom: 12px; }
+  .hall-dots { top: 72px; transform: none; }
 }
