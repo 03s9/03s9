@@ -23,6 +23,8 @@ jobs:
           python3 scripts/gen_dashboard.py "${{ github.repository_owner }}" dist/dashboard.svg
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # PAT fine-grained (Metadata: read, todos os repos). Só neste passo: soma linguagens dos privados.
+          LANGS_TOKEN: ${{ secrets.LANGS_TOKEN }}
       - name: personal section (AniList + Last.fm)
         continue-on-error: true
         run: python3 scripts/gen_personal.py 03s9 ayame2400 dist

@@ -1,6 +1,10 @@
-"""Gera dashboard.svg com dados PÚBLICOS do GitHub (stdlib only).
+"""Gera dashboard.svg com dados do GitHub (stdlib only).
 
-Uso: GH_TOKEN=... python3 scripts/gen_dashboard.py <user> <saida.svg>
+Números e salvos usam só dados públicos. LINGUAGENS soma também os repos privados
+quando LANGS_TOKEN existe (PAT fine-grained, Metadata: read, todos os repos): só as
+porcentagens agregadas saem no SVG, nunca nomes de repos privados.
+
+Uso: GH_TOKEN=... [LANGS_TOKEN=...] python3 scripts/gen_dashboard.py <user> <saida.svg>
 """
 import json, os, sys, urllib.request
 from html import escape
@@ -9,13 +13,15 @@ from cardkit import card, frame
 
 USER, OUT = sys.argv[1], sys.argv[2]
 TOKEN = os.environ.get("GH_TOKEN", "")
+LANGS_TOKEN = os.environ.get("LANGS_TOKEN", "")
+MARKUP = {"HTML", "CSS", "Rich Text Format"}  # não é linguagem de programação
 BLUE, CREAM, PINK = "#0032A8", "#FEF1CF", "#FC3B7F"
 
 
-def api(path):
+def api(path, token=TOKEN):
     req = urllib.request.Request("https://api.github.com" + path, headers={
         "Accept": "application/vnd.github+json", "User-Agent": "profile-dashboard",
-        **({"Authorization": f"Bearer {TOKEN}"} if TOKEN else {})})
+        **({"Authorization": f"Bearer {token}"} if token else {})})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
@@ -35,12 +41,33 @@ def contributions():
 
 user = api(f"/users/{USER}")
 repos = [r for r in api(f"/users/{USER}/repos?per_page=100&type=owner") if not r["fork"] and not r["private"]]
+
+
+def lang_repos():
+    """(repos, token) para a soma de linguagens: públicos + privados com LANGS_TOKEN, senão só públicos."""
+    if LANGS_TOKEN:
+        try:
+            own = [r for page in range(1, 4)
+                   for r in api(f"/user/repos?affiliation=owner&per_page=100&page={page}", LANGS_TOKEN)]
+            return [r for r in own if not r["fork"]], LANGS_TOKEN
+        except Exception as e:
+            print(f"::warning::LANGS_TOKEN falhou ({type(e).__name__}); linguagens só dos repos públicos")
+    return repos, TOKEN
+
+
+# Cada repo pesa 1, dividido pela fração de bytes de cada linguagem: um repo grande
+# (ou com HTML gerado) não apaga os outros.
 langs = {}
-for r in repos:
-    for k, v in api(f"/repos/{USER}/{r['name']}/languages").items():
-        langs[k] = langs.get(k, 0) + v
+lrepos, ltoken = lang_repos()
+for r in lrepos:
+    by = {k: v for k, v in api(f"/repos/{r['owner']['login']}/{r['name']}/languages", ltoken).items() if k not in MARKUP}
+    t = sum(by.values())
+    for k, v in by.items():
+        langs[k] = langs.get(k, 0) + v / t
 total = sum(langs.values()) or 1
-top = sorted(langs.items(), key=lambda kv: -kv[1])[:5]
+ranked = sorted(langs.items(), key=lambda kv: (-round(kv[1], 6), kv[0]))
+top, rest = ranked[:5], [k for k, _ in ranked[5:]]
+more = ("+ " + " · ".join(rest))[:52] if rest else ""
 stars_recv = sum(r["stargazers_count"] for r in repos)
 starred = [s for s in api(f"/users/{USER}/starred?per_page=30")
            if s["owner"]["login"].lower() != USER.lower() and not s["private"]][:5]
@@ -56,6 +83,8 @@ for i, (name, v) in enumerate(top):
            f'<rect x="170" y="{yy}" width="250" height="18" rx="4" fill="{BLUE}" fill-opacity=".15"/>'
            f'<rect class="gr" x="170" y="{yy}" width="{bw}" height="18" rx="4" fill="{PINK if i % 2 else BLUE}"/>'
            f'<text x="432" y="{yy+14}" class="t">{pct:.0f}%</text>')
+if more:
+    b1 += f'<text x="44" y="{100 + len(top) * 42 + 4}" class="t s">{escape(more)}</text>'
 b2 = ""
 for i, (lab, v) in enumerate(nums):
     cx, cy = 534 + (i % 2) * 220, 100 + (i // 2) * 90
@@ -74,7 +103,7 @@ svg = frame(1000, H, LABEL, "Dashboard de status", CSS,
             card(20, 20, 470, 300, "LINGUAGENS", b1, 0) + card(510, 20, 470, 300, "NÚMEROS", b2, 1)
             + card(20, 340, 960, H - 372, "SALVOS", b3, 2))
 open(OUT, "w", encoding="utf-8").write(svg)
-print("ok", OUT, [k for k, _ in top], len(starred))
+print("ok", OUT, [k for k, _ in top], f"{len(lrepos)} repos nas linguagens", len(starred))
 
 # ---- versão estreita (600px) para celular: fontes maiores em relação à largura ----
 MW = 600
@@ -85,7 +114,9 @@ for i, (name, v) in enumerate(top):
             f'<rect x="170" y="{yy}" width="300" height="20" rx="4" fill="{BLUE}" fill-opacity=".15"/>'
             f'<rect class="gr" x="170" y="{yy}" width="{bw}" height="20" rx="4" fill="{PINK if i % 2 else BLUE}"/>'
             f'<text x="484" y="{yy+15}" class="t">{pct:.0f}%</text>')
-h1 = 96 + max(len(top), 1) * 44 + 16
+if more:
+    mb1 += f'<text x="44" y="{96 + len(top) * 44 + 10}" class="t s">{escape(more[:44])}</text>'
+h1 = 96 + max(len(top), 1) * 44 + 16 + (28 if more else 0)
 mb2 = ""
 for i, (lab, v) in enumerate(nums):
     cx, cy = 44 + (i % 2) * 280, 92 + (i // 2) * 92
