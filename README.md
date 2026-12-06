@@ -1,17 +1,17 @@
 <a href="https://github.com/03s9?tab=repositories"><img src="assets/header.svg" alt="03S9 — Vitor Góngora: data engineering, backend e AI tooling. Clique para explorar os repositórios." width="100%"></a>
 
-<img src="assets/badges-sky.svg" alt="Stack: Python, Rust, SQL, Java, TypeScript, JavaScript, Shell, HTML/CSS, Polars, Pandas, DuckDB, FastAPI, Spring Boot, Docker, LangChain, LangGraph, RAG, Claude Code, Git CI/CD" width="100%">
+<img src="assets/badges-sky.svg" alt="Stack: Python, Rust, SQL, Java, TypeScript, JavaScript, Shell, HTML/CSS, Polars, Pandas, DuckDB, FastAPI, Spring Boot, Docker, Cloudflare, DNS, LangChain, LangGraph, RAG, Claude Code, Git CI/CD" width="100%">
 
 ## Sobre
 
-<img src="assets/about.svg" alt="Sou o Vitor. Trabalho com engenharia de dados, backend e ferramentas de IA: pipelines de dados, extração de documentos, agentes, RAG e LLMs locais, e exploro motores de dados nativos em Rust. Fora do código: anime, mangá e música." width="100%">
+<img src="assets/about.svg" alt="Sou o Vitor. Trabalho com engenharia de dados, backend, IA e infra: pipelines, agentes, RAG, Docker, deploy, DNS e Cloudflare, e exploro motores de dados nativos em Rust. Fora do código: anime, mangá e música." width="100%">
 
 <a href="https://www.linkedin.com/in/vitor-g%C3%B3ngora-29243a386"><img src="assets/btn-linkedin.svg" alt="LinkedIn de Vitor Góngora" height="52"></a>
 <a href="https://github.com/03s9?tab=repositories"><img src="assets/btn-github.svg" alt="Repositórios no GitHub" height="52"></a>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/bento-mobile.svg">
-  <img src="assets/bento.svg" alt="Foco: pipelines de dados e extração de documentos, agentes com LangGraph e LangChain, RAG e LLMs locais, motores nativos em Rust. Stack: Python, SQL, Polars, DuckDB, Rust, Java, TypeScript, JavaScript, FastAPI, Pydantic, Docker, Shell, LangChain, LangGraph, RAG. Agora: explorando motores de dados nativos e mineração de papers do arXiv; aberto a conversar sobre dados, backend e automação com IA." width="100%">
+  <img src="assets/bento.svg" alt="Foco: pipelines de dados e extração de documentos, agentes com LangGraph e LangChain, RAG e LLMs locais, motores nativos em Rust. Stack: Python, SQL, Polars, DuckDB, Rust, Java, TypeScript, JavaScript, FastAPI, Pydantic, Shell, LangChain, LangGraph, RAG, Docker, Cloudflare, DNS, CI/CD. Agora: indo para DevOps com Docker Compose, Cloudflare Tunnel, DNS e CI/CD; aberto a conversar sobre dados, backend e automação com IA." width="100%">
 </picture>
 
 ## Site

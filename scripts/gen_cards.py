@@ -16,29 +16,30 @@ def lines(x, y0, step, items, cls="t", prefix="&gt; "):
 
 
 FOCO = ["Pipelines de dados e extração de documentos", "Agentes com LangGraph e LangChain", "RAG e LLMs locais", "Motores nativos em Rust"]
-STACK = ["Python · SQL · Polars · DuckDB", "Rust · Java · TypeScript · JavaScript", "FastAPI · Pydantic · Docker · Shell", "LangChain · LangGraph · RAG"]
-AGORA = ["Explorando motores de dados nativos e mineração de papers do arXiv.", "Aberto a conversar sobre dados, backend e automação com IA."]
+STACK = ["Python · SQL · Polars · DuckDB", "Rust · Java · TypeScript · JavaScript", "FastAPI · Pydantic · Shell", "LangChain · LangGraph · RAG",
+         "Docker · Cloudflare · DNS · CI/CD"]
+AGORA = ["Indo para DevOps: Docker Compose, Cloudflare Tunnel, DNS e CI/CD.", "Aberto a conversar sobre dados, backend e automação com IA."]
 ALT = "Foco, stack e agora"
 
 # ---- sobre ----
-ABOUT = ["Sou o Vitor. Trabalho com engenharia de dados,", "backend e ferramentas de IA: pipelines de dados,",
-         "extração de documentos, agentes, RAG e LLMs", "locais, e exploro motores de dados nativos em",
-         "Rust. Fora do código: anime, mangá e música."]
+ABOUT = ["Sou o Vitor. Trabalho com engenharia de dados,", "backend, IA e infra: pipelines, agentes, RAG,",
+         "Docker, deploy, DNS e Cloudflare, e exploro", "motores de dados nativos em Rust. Fora do",
+         "código: anime, mangá e música."]
 about_body = lines(44, 70, 34, ABOUT, prefix="") + f'<rect class="cur" x="{44 + len(ABOUT[-1]) * 11.4 + 4:.0f}" y="192" width="11" height="18" fill="{P}"/>'
 about = card(20, 20, 652, 230, "", about_body)
 (A / "about.svg").write_text(frame(700, 270, " ".join(ABOUT), "Sobre", f".t{{font:700 19px {MONO};fill:{B}}}", about, 14))
 
 # ---- bento desktop ----
 css = (f".h{{font:900 28px {MONO};fill:{B};letter-spacing:2px}}.t{{font:700 15px {MONO};fill:{B}}}")
-body = (card(20, 20, 470, 210, "FOCO", lines(44, 112, 28, FOCO), 0, 8, 44, 56)
-        + card(510, 20, 470, 210, "STACK", lines(534, 112, 28, STACK), 1, 8, 44, 56)
-        + card(20, 254, 960, 122, "AGORA", lines(44, 254 + 82, 26, AGORA, prefix="")
-               + f'<rect class="cur" x="{44 + len(AGORA[-1]) * 9 + 4:.0f}" y="{254 + 95}" width="9" height="16" fill="{P}"/>', 2, 8, 40, 50))
-(A / "bento.svg").write_text(frame(1000, 404, ALT, ALT, css, body))
+body = (card(20, 20, 470, 238, "FOCO", lines(44, 112, 28, FOCO), 0, 8, 44, 56)
+        + card(510, 20, 470, 238, "STACK", lines(534, 112, 28, STACK), 1, 8, 44, 56)
+        + card(20, 282, 960, 122, "AGORA", lines(44, 282 + 82, 26, AGORA, prefix="")
+               + f'<rect class="cur" x="{44 + len(AGORA[-1]) * 9 + 4:.0f}" y="{282 + 95}" width="9" height="16" fill="{P}"/>', 2, 8, 40, 50))
+(A / "bento.svg").write_text(frame(1000, 432, ALT, ALT, css, body))
 
 # ---- bento mobile (coluna única) ----
 MOB = [("FOCO", FOCO), ("STACK", STACK),
-       ("AGORA", ["Explorando motores de dados nativos", "e mineração de papers do arXiv.", "Aberto a conversar sobre dados,", "backend e automação com IA."])]
+       ("AGORA", ["Indo para DevOps: Docker Compose,", "Cloudflare Tunnel, DNS e CI/CD.", "Aberto a conversar sobre dados,", "backend e automação com IA."])]
 y, body = 20, ""
 for i, (title, items) in enumerate(MOB):
     h = 74 + len(items) * 28
