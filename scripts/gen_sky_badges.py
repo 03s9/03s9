@@ -7,7 +7,7 @@ import pathlib, random, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "assets/badges", ROOT / "assets/badges-sky.svg"
 ORDER = ["python", "rust", "sql", "java", "typescript", "javascript", "shell", "html-css",
-         "polars", "pandas", "duckdb", "fastapi", "spring-boot", "docker",
+         "polars", "pandas", "duckdb", "fastapi", "spring-boot", "docker", "cloudflare", "dns",
          "langchain", "langgraph", "rag", "claude-code", "git-cicd"]
 BLUE, CREAM, PINK, NAVY = "#0032A8", "#FEF1CF", "#FC3B7F", "#061A63"
 W, GAP, PAD = 1000, 14, 40
@@ -40,8 +40,9 @@ for b in badges:
         rows.append(cur); cur, cw = [], 0
     cw += (GAP if cur else 0) + b["w"]; cur.append(b)
 rows.append(cur)
-per = -(-len(badges) // len(rows))  # mesma contagem de linhas, distribuição equilibrada
-rows = [badges[i:i + per] for i in range(0, len(badges), per)]
+q, r = divmod(len(badges), len(rows))  # mesma contagem de linhas, distribuição equilibrada
+cuts = [i * q + min(i, r) for i in range(len(rows) + 1)]
+rows = [badges[cuts[i]:cuts[i + 1]] for i in range(len(rows))]
 RH = 84; TOP = 56; H = TOP + len(rows) * RH + 36
 
 body, i, centers = "", 0, {}
@@ -58,7 +59,8 @@ EDGES = [("python", "pandas"), ("python", "polars"), ("python", "fastapi"), ("py
          ("claude-code", "python"), ("claude-code", "git-cicd"), ("git-cicd", "rust"), ("git-cicd", "spring-boot"),
          ("typescript", "javascript"), ("javascript", "html-css"), ("shell", "git-cicd"), ("duckdb", "polars"), ("duckdb", "sql"),
          ("docker", "fastapi"), ("docker", "git-cicd"), ("python", "langchain"), ("langchain", "langgraph"), ("langchain", "rag"),
-         ("rag", "duckdb"), ("langgraph", "claude-code")]
+         ("rag", "duckdb"), ("langgraph", "claude-code"),
+         ("docker", "cloudflare"), ("cloudflare", "dns"), ("dns", "git-cicd")]
 const = ""
 for n, (a, b) in enumerate(EDGES):
     (ax, ay), (bx, by) = centers[a], centers[b]
