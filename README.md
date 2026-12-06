@@ -44,7 +44,7 @@
 
 <img src="assets/generated/bonsai-scene.svg" alt="Bonsai em pixel art que cresce com o histórico do GitHub, balançando ao vento sob um céu estrelado" width="100%">
 
-<sub>árvore gerada por <a href="https://github.com/egorthinks/git-bonsai">git-bonsai</a> · <a href="https://03s9.github.io/03s9/">grafos interativos no site</a></sub>
+<sub>árvore gerada por <a href="https://github.com/egorthinks/git-bonsai">git-bonsai</a> · <a href="https://03s9.github.io/03s9/">constelação 3D no site</a></sub>
 
 <p align="center"><img src="assets/ascii-loop.gif" alt="Animação em arte ASCII" width="507"></p>
 
