@@ -72,8 +72,8 @@ stars_recv = sum(r["stargazers_count"] for r in repos)
 starred = [s for s in api(f"/users/{USER}/starred?per_page=30")
            if s["owner"]["login"].lower() != USER.lower() and not s["private"]][:5]
 contrib = contributions()
-nums = [("REPOS PÚBLICOS", len(repos)), ("ESTRELAS RECEBIDAS", stars_recv),
-        ("SEGUIDORES", user["followers"]), ("CONTRIBUIÇÕES (12M)", "—" if contrib is None else contrib)]
+nums = [("PUBLIC REPOS", len(repos)), ("STARS RECEIVED", stars_recv),
+        ("FOLLOWERS", user["followers"]), ("CONTRIBUTIONS (12M)", "—" if contrib is None else contrib)]
 
 
 b1 = ""
@@ -96,12 +96,12 @@ for i, s in enumerate(starred):
            f'<text x="600" y="{yy}" class="t">{escape(s["language"] or "—")}</text>'
            f'<text x="860" y="{yy}" class="t">{s["stargazers_count"]:,} ★</text>')
 H = 438 + max(len(starred), 1) * 30 + 30
-LABEL = "Dashboard: linguagens mais usadas, números do GitHub e repositórios salvos"
+LABEL = "Dashboard: top languages, GitHub numbers and starred repositories"
 CSS = (f".h{{font:900 24px 'Courier New',ui-monospace,monospace;fill:{BLUE};letter-spacing:2px}}.t{{font:700 15px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}"
        f".s{{font-size:13px}}.n{{font:900 40px 'Courier New',ui-monospace,monospace;fill:{BLUE}}}")
-svg = frame(1000, H, LABEL, "Dashboard de status", CSS,
-            card(20, 20, 470, 300, "LINGUAGENS", b1, 0) + card(510, 20, 470, 300, "NÚMEROS", b2, 1)
-            + card(20, 340, 960, H - 372, "SALVOS", b3, 2))
+svg = frame(1000, H, LABEL, "Status dashboard", CSS,
+            card(20, 20, 470, 300, "LANGUAGES", b1, 0) + card(510, 20, 470, 300, "NUMBERS", b2, 1)
+            + card(20, 340, 960, H - 372, "STARRED", b3, 2))
 open(OUT, "w", encoding="utf-8").write(svg)
 print("ok", OUT, [k for k, _ in top], f"{len(lrepos)} repos nas linguagens", len(starred))
 
@@ -138,7 +138,7 @@ def mcard(y, h, title, body, i):
 
 
 MCSS = CSS.replace("font:700 15px", "font:700 17px").replace(".s{font-size:13px}", ".s{font-size:14px}")
-msvg = frame(MW, MH, LABEL, "Dashboard de status (versão estreita)", MCSS,
-             mcard(20, h1, "LINGUAGENS", mb1, 0) + mcard(y2, h2, "NÚMEROS", mb2, 1) + mcard(y3, h3, "SALVOS", mb3, 2))
+msvg = frame(MW, MH, LABEL, "Status dashboard (narrow)", MCSS,
+             mcard(20, h1, "LANGUAGES", mb1, 0) + mcard(y2, h2, "NUMBERS", mb2, 1) + mcard(y3, h3, "STARRED", mb3, 2))
 open(OUT.replace(".svg", "-mobile.svg"), "w", encoding="utf-8").write(msvg)
 print("ok mobile", OUT.replace(".svg", "-mobile.svg"))

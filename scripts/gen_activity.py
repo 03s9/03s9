@@ -24,7 +24,7 @@ def api(path):
 
 def ago(iso):
     s = max(0, int(time.time() - datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp()))
-    return "agora" if s < 120 else f"há {s // 60} min" if s < 3600 else f"há {s // 3600} h" if s < 86400 else f"há {s // 86400} d"
+    return "now" if s < 120 else f"{s // 60} min ago" if s < 3600 else f"{s // 3600} h ago" if s < 86400 else f"{s // 86400} d ago"
 
 
 def trunc(s, n):
@@ -72,10 +72,10 @@ for i, (kind, title, repo, t) in enumerate(rows):
              f'<text x="{128 if kind == "COMMIT" else 94}" y="{y}" class="t">{escape(trunc(title, 52))}</text>'
              f'<text x="716" y="{y}" class="t s">{escape(trunc(repo, 18))}</text><text x="880" y="{y}" class="t s">{ago(t)}</text>')
 if not rows:
-    body = f'<text x="44" y="110" class="t">Sem atividade pública recente.</text>'
+    body = f'<text x="44" y="110" class="t">No recent public activity.</text>'
 CSS = (f".h{{font:900 24px 'Courier New',ui-monospace,monospace;fill:{B};letter-spacing:2px}}.t{{font:700 16px 'Courier New',ui-monospace,monospace;fill:{B}}}"
        f".s{{font-size:14px}}.k{{font:700 12px 'Courier New',ui-monospace,monospace;fill:{C}}}")
-svg = frame(1000, H, "Atividade recente no GitHub: PRs e commits públicos", "Atividade recente", CSS,
-            card(20, 20, 960, H - 48, "ATIVIDADE RECENTE", body, 0, 10, 40, 50))
+svg = frame(1000, H, "Recent GitHub activity: public PRs and commits", "Recent activity", CSS,
+            card(20, 20, 960, H - 48, "RECENT ACTIVITY", body, 0, 10, 40, 50))
 open(OUT, "w", encoding="utf-8").write(svg)
 print("ok", OUT, len(rows), "rows")

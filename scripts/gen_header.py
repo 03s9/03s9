@@ -23,10 +23,10 @@ class Phase(NamedTuple):
 
 
 PHASES = (
-    Phase(0, "MADRUGADA EM SP · COMPILANDO EM SILÊNCIO", BLUE, .3, "moon", 14),
-    Phase(6, "BOM DIA DE SP · CAFÉ + PIPELINES", CREAM, .14, "sun", 0),
-    Phase(12, "BOA TARDE DE SP · SHIPPING", CREAM, 0, "sun", 0),
-    Phase(18, "BOA NOITE DE SP · DEPLOY TRANQUILO", BLUE, .2, "moon", 9),
+    Phase(0, "LATE NIGHT IN SÃO PAULO · QUIET COMPILES", BLUE, .3, "moon", 14),
+    Phase(6, "GOOD MORNING FROM SÃO PAULO · COFFEE + PIPELINES", CREAM, .14, "sun", 0),
+    Phase(12, "GOOD AFTERNOON FROM SÃO PAULO · SHIPPING", CREAM, 0, "sun", 0),
+    Phase(18, "GOOD EVENING FROM SÃO PAULO · CALM DEPLOYS", BLUE, .2, "moon", 9),
 )
 
 CSS = """.ray{transform-box:view-box;transform-origin:600px 62px;animation:ray 18s linear infinite}

@@ -15,35 +15,36 @@ def lines(x, y0, step, items, cls="t", prefix="&gt; "):
     return "".join(f'<text x="{x}" y="{y0 + i * step}" class="{cls}">{prefix}{escape(t)}</text>' for i, t in enumerate(items))
 
 
-FOCO = ["Pipelines de dados e extração de documentos", "Agentes com LangGraph e LangChain", "RAG e LLMs locais", "Motores nativos em Rust"]
-STACK = ["Python · SQL · Polars · DuckDB", "Rust · Java · TypeScript · JavaScript", "FastAPI · Pydantic · Shell", "LangChain · LangGraph · RAG",
-         "Docker · Cloudflare · DNS · CI/CD"]
-AGORA = ["Indo para DevOps: Docker Compose, Cloudflare Tunnel, DNS e CI/CD.", "Aberto a conversar sobre dados, backend e automação com IA."]
-ALT = "Foco, stack e agora"
+FOCO = ["Data pipelines · document extraction", "LLM agents · LangGraph · LangChain", "RAG · local LLMs", "Native data engines in Rust"]
+STACK = ["Python · SQL · Polars · DuckDB · Shell", "Rust · Java · TypeScript · JavaScript", "Next.js · React · Three.js (R3F)",
+         "FastAPI · Pydantic · LangChain · LangGraph", "Docker · Cloudflare · DNS · CI/CD"]
+AGORA = ["Moving into DevOps: Docker Compose · Cloudflare Tunnel · DNS · CI/CD", "Open to talk: data · backend · AI automation"]
+ALT = "Focus, stack and now"
 
 # ---- sobre ----
-ABOUT = ["Sou o Vitor. Trabalho com engenharia de dados,", "backend, IA e infra: pipelines, agentes, RAG,",
-         "Docker, deploy, DNS e Cloudflare, e exploro", "motores de dados nativos em Rust. Fora do",
-         "código: anime, mangá e música."]
-about_body = lines(44, 70, 34, ABOUT, prefix="") + f'<rect class="cur" x="{44 + len(ABOUT[-1]) * 11.4 + 4:.0f}" y="192" width="11" height="18" fill="{P}"/>'
+ABOUT = ["Data Engineering · ETL · document extraction", "Backend · APIs · FastAPI · Spring Boot", "AI · LLM agents · RAG · LangGraph",
+         "DevOps · Docker · Cloudflare · DNS · CI/CD", "Systems · native data engines in Rust", "Frontend · Next.js · Three.js · TypeScript",
+         "Off-code · anime · manga · music"]
+ay = 62 + (len(ABOUT) - 1) * 28  # baseline da última linha
+about_body = lines(44, 62, 28, ABOUT) + f'<rect class="cur" x="{44 + (len(ABOUT[-1]) + 2) * 10.2 + 4:.0f}" y="{ay - 14}" width="10" height="17" fill="{P}"/>'
 about = card(20, 20, 652, 230, "", about_body)
-(A / "about.svg").write_text(frame(700, 270, " ".join(ABOUT), "Sobre", f".t{{font:700 19px {MONO};fill:{B}}}", about, 14))
+(A / "about.svg").write_text(frame(700, 270, "About: " + "; ".join(ABOUT), "About", f".t{{font:700 17px {MONO};fill:{B}}}", about, 14))
 
 # ---- bento desktop ----
 css = (f".h{{font:900 28px {MONO};fill:{B};letter-spacing:2px}}.t{{font:700 15px {MONO};fill:{B}}}")
-body = (card(20, 20, 470, 238, "FOCO", lines(44, 112, 28, FOCO), 0, 8, 44, 56)
+body = (card(20, 20, 470, 238, "FOCUS", lines(44, 112, 28, FOCO), 0, 8, 44, 56)
         + card(510, 20, 470, 238, "STACK", lines(534, 112, 28, STACK), 1, 8, 44, 56)
-        + card(20, 282, 960, 122, "AGORA", lines(44, 282 + 82, 26, AGORA, prefix="")
+        + card(20, 282, 960, 122, "NOW", lines(44, 282 + 82, 26, AGORA, prefix="")
                + f'<rect class="cur" x="{44 + len(AGORA[-1]) * 9 + 4:.0f}" y="{282 + 95}" width="9" height="16" fill="{P}"/>', 2, 8, 40, 50))
 (A / "bento.svg").write_text(frame(1000, 432, ALT, ALT, css, body))
 
 # ---- bento mobile (coluna única) ----
-MOB = [("FOCO", FOCO), ("STACK", STACK),
-       ("AGORA", ["Indo para DevOps: Docker Compose,", "Cloudflare Tunnel, DNS e CI/CD.", "Aberto a conversar sobre dados,", "backend e automação com IA."])]
+MOB = [("FOCUS", FOCO), ("STACK", STACK),
+       ("NOW", ["Moving into DevOps: Docker Compose ·", "Cloudflare Tunnel · DNS · CI/CD", "Open to talk: data · backend ·", "AI automation"])]
 y, body = 20, ""
 for i, (title, items) in enumerate(MOB):
     h = 74 + len(items) * 28
-    body += card(20, y, 552, h, title, lines(44, y + 88, 28, items, prefix="" if title == "AGORA" else "&gt; "), i, 8)
+    body += card(20, y, 552, h, title, lines(44, y + 88, 28, items, prefix="" if title == "NOW" else "&gt; "), i, 8)
     y += h + 24
 css = f".h{{font:900 26px {MONO};fill:{B};letter-spacing:2px}}.t{{font:700 17px {MONO};fill:{B}}}"
 (A / "bento-mobile.svg").write_text(frame(600, y, ALT, ALT, css, body))
