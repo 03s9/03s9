@@ -70,7 +70,7 @@ export function PierEmbed({ src, poster, fullUrl }: Props) {
 
   return (
     <div ref={wrapRef} className="pier-embed" onPointerLeave={(e) => e.pointerType === "mouse" && setInteractive(false)}>
-      {!loaded && <img className="pier-poster" src={poster} alt="" />}
+      {!loaded && <img className="pier-poster" src={poster} alt="" loading="lazy" />}
       {mounted && (
         <iframe
           ref={frameRef}
