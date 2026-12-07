@@ -1,4 +1,4 @@
-<a href="https://github.com/03s9?tab=repositories"><img src="assets/header.svg" alt="03S9 — Vitor Góngora: data engineering, backend e AI tooling. Clique para explorar os repositórios." width="100%"></a>
+<a href="https://github.com/03s9?tab=repositories"><img src="assets/generated/header.svg" alt="03S9 — Vitor Góngora: data engineering, backend e AI tooling. Clique para explorar os repositórios." width="100%"></a>
 
 <img src="assets/badges-sky.svg" alt="Stack: Python, Rust, SQL, Java, TypeScript, JavaScript, Shell, HTML/CSS, Polars, Pandas, DuckDB, FastAPI, Spring Boot, Docker, Cloudflare, DNS, LangChain, LangGraph, RAG, Claude Code, Git CI/CD" width="100%">
 

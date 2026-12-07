@@ -1,0 +1,27 @@
+name: header
+# Header acompanha o dia em SP: roda nas viradas de fase (00h, 06h, 12h, 18h BRT = 03, 09, 15, 21 UTC).
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/gen_header.py", "assets/header.svg", ".github/workflows/header.yml"]
+  schedule:
+    - cron: "0 3,9,15,21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: generated-assets
+  cancel-in-progress: false
+jobs:
+  header:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/gen_header.py assets/header.svg assets/generated/header.svg
+      - name: commit header
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/generated/header.svg
+          git diff --cached --quiet || { git commit -m "chore: update header phase"; git pull --rebase origin "$GITHUB_REF_NAME"; git push; }
