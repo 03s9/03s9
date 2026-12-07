@@ -1,3 +1,4 @@
+import { PierEmbed } from "@/components/PierEmbed";
 import { SceneLoader } from "@/components/SceneLoader";
 import { Terminal } from "@/components/Terminal";
 import { getRepos, type Repo } from "@/lib/github";
@@ -54,11 +55,17 @@ export default async function Page() {
       </header>
 
       <nav className="nav" aria-label="Seções">
+        <a href="#pier">Píer</a>
         <a href="#stack">Stack</a>
         <a href="#projetos">Projetos</a>
         <a href="#terminal">Terminal</a>
         <a href="#numeros">Números</a>
       </nav>
+
+      <section id="pier" className="pier">
+        <h2>Píer</h2>
+        <PierEmbed src={`${BASE}/pier/`} poster={`${BASE}/pier-poster.jpg`} fullUrl={`${BASE}/pier/`} />
+      </section>
 
       <main>
         <section id="stack" className="about">
@@ -88,13 +95,6 @@ export default async function Page() {
 
         <section id="projetos">
           <h2>Projetos</h2>
-          <div className="grid" style={{ marginBottom: 18 }}>
-            <a className="card" href={`${BASE}/pier/`}>
-              <h3>pier</h3>
-              <p>Cena 3D lo-fi num píer, com uma garota VRM animada. Roda direto no navegador.</p>
-              <small>Three.js · Next.js</small>
-            </a>
-          </div>
           <Projects repos={repos} />
         </section>
 
