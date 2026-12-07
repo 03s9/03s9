@@ -18,6 +18,8 @@
 
 <a href="https://03s9.github.io/03s9/"><img src="assets/pages-preview.svg" alt="Preview of this profile's GitHub Pages site (03s9.github.io/03s9). Click to open it." width="100%"></a>
 
+<sub><a href="https://03s9.github.io/03s9/pier/">Lo-fi pier scene in 3D</a>, a Three.js demo that runs in the browser.</sub>
+
 ## Status
 
 <picture>
