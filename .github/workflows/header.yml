@@ -1,11 +1,12 @@
 name: header
-# Header acompanha o dia em SP: roda nas viradas de fase (00h, 06h, 12h, 18h BRT = 03, 09, 15, 21 UTC).
+# Header acompanha o dia em SP (fases 00h/06h/12h/18h BRT). Roda de hora em hora para se curar de
+# cron atrasado ou pulado; só commita quando a fase muda (até 4 commits/dia).
 on:
   push:
     branches: [main]
-    paths: ["scripts/gen_header.py", "assets/header.svg", ".github/workflows/header.yml"]
+    paths: ["scripts/gen_header.py", "scripts/cardkit.py", "assets/header.svg", ".github/workflows/header.yml"]
   schedule:
-    - cron: "0 3,9,15,21 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
