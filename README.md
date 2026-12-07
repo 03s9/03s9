@@ -1,33 +1,33 @@
-<a href="https://github.com/03s9?tab=repositories"><img src="assets/generated/header.svg" alt="03S9 — Vitor Góngora: data engineering, backend e AI tooling. Clique para explorar os repositórios." width="100%"></a>
+<a href="https://github.com/03s9?tab=repositories"><img src="assets/generated/header.svg" alt="03S9 — Vitor Góngora: data engineering, backend and AI tooling. Click to explore the repositories." width="100%"></a>
 
-<img src="assets/badges-sky.svg" alt="Stack: Python, Rust, SQL, Java, TypeScript, JavaScript, Shell, HTML/CSS, Polars, Pandas, DuckDB, FastAPI, Spring Boot, Docker, Cloudflare, DNS, LangChain, LangGraph, RAG, Claude Code, Git CI/CD" width="100%">
+<img src="assets/badges-sky.svg" alt="Stack: Python, Rust, SQL, Java, TypeScript, JavaScript, Next.js, Three.js, Shell, HTML/CSS, Polars, Pandas, DuckDB, FastAPI, Spring Boot, Docker, Cloudflare, DNS, LangChain, LangGraph, RAG, Claude Code, Git CI/CD" width="100%">
 
-## Sobre
+## About
 
-<img src="assets/about.svg" alt="Sou o Vitor. Trabalho com engenharia de dados, backend, IA e infra: pipelines, agentes, RAG, Docker, deploy, DNS e Cloudflare, e exploro motores de dados nativos em Rust. Fora do código: anime, mangá e música." width="100%">
+<img src="assets/about.svg" alt="About: Data Engineering, ETL, document extraction; Backend, APIs, FastAPI, Spring Boot; AI, LLM agents, RAG, LangGraph; DevOps, Docker, Cloudflare, DNS, CI/CD; Systems, native data engines in Rust; Frontend, Next.js, Three.js, TypeScript; Off-code: anime, manga, music." width="100%">
 
-<a href="https://www.linkedin.com/in/vitor-g%C3%B3ngora-29243a386"><img src="assets/btn-linkedin.svg" alt="LinkedIn de Vitor Góngora" height="52"></a>
-<a href="https://github.com/03s9?tab=repositories"><img src="assets/btn-github.svg" alt="Repositórios no GitHub" height="52"></a>
+<a href="https://www.linkedin.com/in/vitor-g%C3%B3ngora-29243a386"><img src="assets/btn-linkedin.svg" alt="Vitor Góngora on LinkedIn" height="52"></a>
+<a href="https://github.com/03s9?tab=repositories"><img src="assets/btn-github.svg" alt="GitHub repositories" height="52"></a>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/bento-mobile.svg">
-  <img src="assets/bento.svg" alt="Foco: pipelines de dados e extração de documentos, agentes com LangGraph e LangChain, RAG e LLMs locais, motores nativos em Rust. Stack: Python, SQL, Polars, DuckDB, Rust, Java, TypeScript, JavaScript, FastAPI, Pydantic, Shell, LangChain, LangGraph, RAG, Docker, Cloudflare, DNS, CI/CD. Agora: indo para DevOps com Docker Compose, Cloudflare Tunnel, DNS e CI/CD; aberto a conversar sobre dados, backend e automação com IA." width="100%">
+  <img src="assets/bento.svg" alt="Focus: data pipelines and document extraction, LLM agents with LangGraph and LangChain, RAG and local LLMs, native data engines in Rust. Stack: Python, SQL, Polars, DuckDB, Shell, Rust, Java, TypeScript, JavaScript, Next.js, React, Three.js, FastAPI, Pydantic, LangChain, LangGraph, Docker, Cloudflare, DNS, CI/CD. Now: moving into DevOps with Docker Compose, Cloudflare Tunnel, DNS and CI/CD; open to talk about data, backend and AI automation." width="100%">
 </picture>
 
 ## Site
 
-<a href="https://03s9.github.io/03s9/"><img src="assets/pages-preview.svg" alt="Prévia do GitHub Pages deste perfil (03s9.github.io/03s9). Clique para abrir o site." width="100%"></a>
+<a href="https://03s9.github.io/03s9/"><img src="assets/pages-preview.svg" alt="Preview of this profile's GitHub Pages site (03s9.github.io/03s9). Click to open it." width="100%"></a>
 
 ## Status
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/generated/dashboard-mobile.svg">
-  <img src="assets/generated/dashboard.svg" alt="Dashboard: linguagens mais usadas, números do GitHub e repositórios salvos" width="100%">
+  <img src="assets/generated/dashboard.svg" alt="Dashboard: top languages, GitHub numbers and starred repositories" width="100%">
 </picture>
 
-## Atividade recente
+## Recent activity
 
-<img src="assets/generated/activity.svg" alt="Atividade recente: últimos PRs mergeados e commits públicos" width="100%">
+<img src="assets/generated/activity.svg" alt="Recent activity: latest merged PRs and public commits" width="100%">
 
 <details>
 <summary><picture><img src="assets/personal-toggle.svg" alt="Pessoal e gostos: clique para abrir ou fechar anime, mangá e música" width="96%"></picture></summary>
@@ -38,14 +38,14 @@
 
 </details>
 
-## Atividade
+## Activity
 
-<img src="assets/generated/heatmap.svg" alt="Mapa de calor das contribuições nos últimos 12 meses" width="100%">
+<img src="assets/generated/heatmap.svg" alt="Contribution heatmap for the last 12 months" width="100%">
 
-<img src="assets/generated/bonsai-scene.svg" alt="Bonsai em pixel art que cresce com o histórico do GitHub, balançando ao vento sob um céu estrelado" width="100%">
+<img src="assets/generated/bonsai-scene.svg" alt="Pixel-art bonsai that grows with the GitHub history, swaying under a starry sky" width="100%">
 
-<sub>árvore gerada por <a href="https://github.com/egorthinks/git-bonsai">git-bonsai</a> · <a href="https://03s9.github.io/03s9/">constelação 3D no site</a></sub>
+<sub>tree by <a href="https://github.com/egorthinks/git-bonsai">git-bonsai</a> · <a href="https://03s9.github.io/03s9/">3D constellation on the site</a></sub>
 
-<p align="center"><img src="assets/ascii-loop.gif" alt="Animação em arte ASCII" width="507"></p>
+<p align="center"><img src="assets/ascii-loop.gif" alt="ASCII art animation" width="507"></p>
 
 <img src="assets/footer.svg" alt="" width="100%">

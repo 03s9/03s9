@@ -6,7 +6,7 @@ import pathlib, random, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "assets/badges", ROOT / "assets/badges-sky.svg"
-ORDER = ["python", "rust", "sql", "java", "typescript", "javascript", "shell", "html-css",
+ORDER = ["python", "rust", "sql", "java", "typescript", "javascript", "nextjs", "threejs", "shell", "html-css",
          "polars", "pandas", "duckdb", "fastapi", "spring-boot", "docker", "cloudflare", "dns",
          "langchain", "langgraph", "rag", "claude-code", "git-cicd"]
 BLUE, CREAM, PINK, NAVY = "#0032A8", "#FEF1CF", "#FC3B7F", "#061A63"
@@ -57,7 +57,7 @@ for r in rows:
 EDGES = [("python", "pandas"), ("python", "polars"), ("python", "fastapi"), ("python", "sql"), ("pandas", "polars"),
          ("fastapi", "sql"), ("polars", "rust"), ("java", "spring-boot"), ("spring-boot", "sql"), ("typescript", "fastapi"),
          ("claude-code", "python"), ("claude-code", "git-cicd"), ("git-cicd", "rust"), ("git-cicd", "spring-boot"),
-         ("typescript", "javascript"), ("javascript", "html-css"), ("shell", "git-cicd"), ("duckdb", "polars"), ("duckdb", "sql"),
+         ("typescript", "javascript"), ("typescript", "nextjs"), ("nextjs", "threejs"), ("javascript", "threejs"), ("javascript", "html-css"), ("shell", "git-cicd"), ("duckdb", "polars"), ("duckdb", "sql"),
          ("docker", "fastapi"), ("docker", "git-cicd"), ("python", "langchain"), ("langchain", "langgraph"), ("langchain", "rag"),
          ("rag", "duckdb"), ("langgraph", "claude-code"),
          ("docker", "cloudflare"), ("cloudflare", "dns"), ("dns", "git-cicd")]

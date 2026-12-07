@@ -18,5 +18,5 @@
   <text x="60" y="255" class="name">VITOR GÓNGORA</text>
   <text x="60" y="292" class="sub">DATA ENGINEERING · BACKEND · AI TOOLING</text>
   <rect x="60" y="320" width="220" height="44" rx="4" class="btn"/>
-  <text x="80" y="347" class="btn-text">EXPLORAR REPOSITÓRIOS</text>
+  <text x="80" y="347" class="btn-text">EXPLORE REPOSITORIES</text>
 </svg>

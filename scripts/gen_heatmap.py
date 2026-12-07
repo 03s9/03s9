@@ -35,16 +35,16 @@ for wi, w in enumerate(weeks):
         months += f'<text x="{X0 + wi * (CS + G)}" y="{Y0 - 10}" class="t s">{m}</text>'; last = m
 H = Y0 + 7 * (CS + G) + 70
 leg = "".join(f'<rect x="{760 + i * 20}" y="{H - 44}" width="{CS}" height="{CS}" rx="3" fill="{c}"/>' for i, c in enumerate(LV))
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{H}" viewBox="0 0 1000 {H}" role="img" aria-label="Mapa de calor: {total} contribuições nos últimos 12 meses">
-<title>Contribuições nos últimos 12 meses</title>
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{H}" viewBox="0 0 1000 {H}" role="img" aria-label="Heatmap: {total} contributions in the last 12 months">
+<title>Contributions in the last 12 months</title>
 <style>.h{{font:900 24px 'Courier New',ui-monospace,monospace;fill:{B};letter-spacing:2px}}.t{{font:700 15px 'Courier New',ui-monospace,monospace;fill:{B}}}.s{{font-size:12px}}
 .wk{{animation:wk 6s ease-in-out infinite}}@keyframes wk{{0%,10%,100%{{transform:none}}5%{{transform:translateY(-4px)}}}}
 .now{{transform-box:fill-box;transform-origin:center;animation:now 1.8s ease-in-out infinite}}@keyframes now{{50%{{transform:scale(1.35)}}}}
 @media (prefers-reduced-motion:reduce){{.wk,.now{{animation:none}}}}</style>
 <rect width="1000" height="{H}" rx="12" fill="{P}"/>
 <rect x="28" y="28" width="960" height="{H-48}" rx="10" fill="{B}"/><rect x="20" y="20" width="960" height="{H-48}" rx="10" fill="{C}" stroke="{B}" stroke-width="3"/>
-<text x="44" y="60" class="h">CONTRIBUIÇÕES · {total} EM 12 MESES</text><rect x="44" y="70" width="48" height="4" fill="{B}"/>
-{months}{cells}<text x="716" y="{H - 33}" class="t s">menos</text>{leg}<text x="872" y="{H - 33}" class="t s">mais</text></svg>
+<text x="44" y="60" class="h">CONTRIBUTIONS · {total} IN 12 MONTHS</text><rect x="44" y="70" width="48" height="4" fill="{B}"/>
+{months}{cells}<text x="716" y="{H - 33}" class="t s">less</text>{leg}<text x="872" y="{H - 33}" class="t s">more</text></svg>
 '''
 open(OUT, "w", encoding="utf-8").write(svg)
 print("ok", OUT, total, "contribs", len(weeks), "weeks")

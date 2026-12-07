@@ -26,7 +26,7 @@ body = (f'<rect x="{X+8}" y="{Y+8}" width="{IW}" height="{IH+52}" rx="12" fill="
         f'<image clip-path="url(#shot)" x="{X}" y="{Y+52}" width="{IW}" height="{IH}" href="data:image/jpeg;base64,{img}"/>'
         f'<line x1="{X}" y1="{Y+52}" x2="{X+IW}" y2="{Y+52}" stroke="{B}" stroke-width="3"/>'
         f'<rect x="{X+IW-230}" y="{Y+12}" width="210" height="28" rx="6" fill="{B}"/>'
-        f'<text x="{X+IW-125}" y="{Y+32}" text-anchor="middle" class="cta">ABRIR O SITE ↗</text></g>'
+        f'<text x="{X+IW-125}" y="{Y+32}" text-anchor="middle" class="cta">OPEN THE SITE ↗</text></g>'
         f'<g class="ptr"><path transform="translate(820 560)" d="M0 0l0 30 8-7 6 13 6-3-6-12 11-1z" fill="#fff" stroke="{B}" stroke-width="2.5" stroke-linejoin="round"/></g>')
-(A / "pages-preview.svg").write_text(frame(W, H, "Prévia do GitHub Pages do perfil: 03s9.github.io/03s9", "Prévia do site", css, body, 20))
+(A / "pages-preview.svg").write_text(frame(W, H, "Preview of the profile GitHub Pages site: 03s9.github.io/03s9", "Site preview", css, body, 20))
 print("ok pages-preview", W, H)
