@@ -1,3 +1,4 @@
+import { PierEmbed } from "@/components/PierEmbed";
 import { SceneLoader } from "@/components/SceneLoader";
 import { Terminal } from "@/components/Terminal";
 import { getRepos, type Repo } from "@/lib/github";
@@ -58,6 +59,7 @@ export default async function Page() {
         <a href="#projetos">Projetos</a>
         <a href="#terminal">Terminal</a>
         <a href="#numeros">Números</a>
+        <a href="#pier">Píer</a>
       </nav>
 
       <main>
@@ -88,13 +90,6 @@ export default async function Page() {
 
         <section id="projetos">
           <h2>Projetos</h2>
-          <div className="grid" style={{ marginBottom: 18 }}>
-            <a className="card" href={`${BASE}/pier/`}>
-              <h3>pier</h3>
-              <p>Cena 3D lo-fi num píer, com uma garota VRM animada. Roda direto no navegador.</p>
-              <small>Three.js · Next.js</small>
-            </a>
-          </div>
           <Projects repos={repos} />
         </section>
 
@@ -112,6 +107,14 @@ export default async function Page() {
           />
         </section>
       </main>
+
+      <section id="pier" className="pier">
+        <div className="pier-title">
+          <p className="kicker">lo-fi · 3D</p>
+          <h2>Píer</h2>
+        </div>
+        <PierEmbed src={`${BASE}/pier/`} poster={`${BASE}/pier-poster.jpg`} fullUrl={`${BASE}/pier/`} />
+      </section>
 
       <footer className="foot">
         <a href="https://github.com/03s9/03s9">código do site</a> · Next.js + React Three Fiber
