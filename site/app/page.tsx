@@ -55,17 +55,12 @@ export default async function Page() {
       </header>
 
       <nav className="nav" aria-label="Seções">
-        <a href="#pier">Píer</a>
         <a href="#stack">Stack</a>
         <a href="#projetos">Projetos</a>
         <a href="#terminal">Terminal</a>
         <a href="#numeros">Números</a>
+        <a href="#pier">Píer</a>
       </nav>
-
-      <section id="pier" className="pier">
-        <h2>Píer</h2>
-        <PierEmbed src={`${BASE}/pier/`} poster={`${BASE}/pier-poster.jpg`} fullUrl={`${BASE}/pier/`} />
-      </section>
 
       <main>
         <section id="stack" className="about">
@@ -112,6 +107,14 @@ export default async function Page() {
           />
         </section>
       </main>
+
+      <section id="pier" className="pier">
+        <div className="pier-title">
+          <p className="kicker">lo-fi · 3D</p>
+          <h2>Píer</h2>
+        </div>
+        <PierEmbed src={`${BASE}/pier/`} poster={`${BASE}/pier-poster.jpg`} fullUrl={`${BASE}/pier/`} />
+      </section>
 
       <footer className="foot">
         <a href="https://github.com/03s9/03s9">código do site</a> · Next.js + React Three Fiber
