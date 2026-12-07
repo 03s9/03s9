@@ -39,12 +39,16 @@ function Node({ tool, dim, labels, onHover }: { tool: Tool; dim: boolean; labels
   );
 }
 
-// The layout is ~5.5 units wide; back the camera off on narrow (portrait) canvases so it fits.
+const FOV = 50;
+const HALF_WIDTH = 3.4; // layout half-width (~3.1 units, see lib/stack.ts CENTERS) plus label room
+
+// Back the camera off until the layout's width fits the canvas; 6.8 fits the height, nodes up to 1.3 units nearer the camera included.
 function FitCamera() {
   const camera = useThree((s) => s.camera);
   const aspect = useThree((s) => s.size.width / s.size.height);
   useEffect(() => {
-    camera.position.setLength(Math.max(6.2, 6.2 * (1.25 / aspect)));
+    const halfFov = Math.tan(((FOV / 2) * Math.PI) / 180);
+    camera.position.setLength(Math.max(6.8, HALF_WIDTH / (halfFov * aspect)));
   }, [camera, aspect]);
   return null;
 }
@@ -89,7 +93,7 @@ function Scene({ still }: { still: boolean }) {
 export default function Constellation({ still }: { still: boolean }) {
   return (
     <Canvas
-      camera={{ position: [0, 0, 6.2], fov: 50 }}
+      camera={{ position: [0, 0, 6.2], fov: FOV }}
       dpr={[1, 2]}
       frameloop={still ? "demand" : "always"}
       fallback={<StackFallback />}

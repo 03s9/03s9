@@ -44,10 +44,10 @@ export const EDGES: readonly (readonly [string, string])[] = [
 export type Vec3 = [number, number, number];
 
 const CENTERS: Record<Area, Vec3> = {
-  dados: [-1.6, 0.9, 0.4],
-  backend: [1.6, 0.9, -0.4],
-  ia: [-1.4, -1.1, -0.5],
-  devops: [1.5, -1.1, 0.5],
+  dados: [-1.8, 1.45, 0.5],
+  backend: [1.8, 1.45, -0.5],
+  ia: [-1.6, -1.45, -0.6],
+  devops: [1.7, -1.45, 0.6],
 };
 
 // Deterministic layout: each area is a small ring around its center.
@@ -57,7 +57,7 @@ export const POSITIONS: Readonly<Record<string, Vec3>> = Object.fromEntries(
     const [cx, cy, cz] = CENTERS[area];
     return group.map((t, i) => {
       const a = (i / group.length) * Math.PI * 2;
-      return [t.id, [cx + Math.cos(a) * 0.95, cy + Math.sin(a) * 0.6, cz + Math.sin(a * 2) * 0.5] as Vec3];
+      return [t.id, [cx + Math.cos(a) * 1.05, cy + Math.sin(a) * 0.85, cz + Math.sin(a * 2) * 0.7] as Vec3];
     });
   }),
 );
