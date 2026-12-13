@@ -1,17 +1,17 @@
 <a href="https://github.com/03s9?tab=repositories"><img src="assets/generated/header.svg" alt="03S9 — Vitor Góngora: data engineering, backend and AI tooling. Click to explore the repositories." width="100%"></a>
 
-<img src="assets/badges-sky.svg" alt="Stack: Python, Rust, SQL, Java, TypeScript, JavaScript, Next.js, Three.js, Shell, HTML/CSS, Polars, Pandas, DuckDB, FastAPI, Spring Boot, Docker, Cloudflare, DNS, LangChain, LangGraph, RAG, Claude Code, Git CI/CD" width="100%">
+<img src="assets/badges-sky.svg" alt="Stack: Python, Rust, SQL, Java, TypeScript, JavaScript, Julia, Next.js, React, Three.js, Shell, HTML/CSS, Polars, Pandas, DuckDB, PostgreSQL, Pydantic, FastAPI, Spring Boot, Docker, Linux, Cloudflare, DNS, LangChain, LangGraph, RAG, MCP, Claude Code, n8n, Playwright, Git CI/CD" width="100%">
 
 ## About
 
-<img src="assets/about.svg" alt="About: Data Engineering, ETL, document extraction; Backend, APIs, FastAPI, Spring Boot; AI, LLM agents, RAG, LangGraph; DevOps, Docker, Cloudflare, DNS, CI/CD; Systems, native data engines in Rust; Frontend, Next.js, Three.js, TypeScript; Off-code: anime, manga, music." width="100%">
+<img src="assets/about.svg" alt="About: Data Engineering, ETL, PostgreSQL, DuckDB; Backend, APIs, FastAPI, Spring Boot; AI, LLM agents, RAG, MCP, LangGraph; DevOps, Docker, Linux, Cloudflare, CI/CD; Systems, Rust data engines, Julia; Frontend, Next.js, React, Three.js; Automation, n8n, Playwright, scripting; Off-code: anime, manga, music." width="100%">
 
 <a href="https://www.linkedin.com/in/vitor-g%C3%B3ngora-29243a386"><img src="assets/btn-linkedin.svg" alt="Vitor Góngora on LinkedIn" height="52"></a>
 <a href="https://github.com/03s9?tab=repositories"><img src="assets/btn-github.svg" alt="GitHub repositories" height="52"></a>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/bento-mobile.svg">
-  <img src="assets/bento.svg" alt="Focus: data pipelines and document extraction, LLM agents with LangGraph and LangChain, RAG and local LLMs, native data engines in Rust. Stack: Python, SQL, Polars, DuckDB, Shell, Rust, Java, TypeScript, JavaScript, Next.js, React, Three.js, FastAPI, Pydantic, LangChain, LangGraph, Docker, Cloudflare, DNS, CI/CD. Now: moving into DevOps with Docker Compose, Cloudflare Tunnel, DNS and CI/CD; open to talk about data, backend and AI automation." width="100%">
+  <img src="assets/bento.svg" alt="Focus: data pipelines and document extraction, LLM agents with LangGraph and LangChain, RAG, MCP servers and local LLMs, native data engines in Rust. Stack: Python, SQL, PostgreSQL, Polars, DuckDB, Rust, Java, TypeScript, Julia, Shell, Next.js, React, Three.js, FastAPI, Pydantic, LangChain, MCP, n8n, Docker, Linux, Cloudflare, DNS, CI/CD. Now: moving into DevOps with Docker Compose, Cloudflare Tunnel, DNS and CI/CD; open to talk about data, backend and AI automation." width="100%">
 </picture>
 
 ## Site

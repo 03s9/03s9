@@ -15,20 +15,20 @@ def lines(x, y0, step, items, cls="t", prefix="&gt; "):
     return "".join(f'<text x="{x}" y="{y0 + i * step}" class="{cls}">{prefix}{escape(t)}</text>' for i, t in enumerate(items))
 
 
-FOCO = ["Data pipelines · document extraction", "LLM agents · LangGraph · LangChain", "RAG · local LLMs", "Native data engines in Rust"]
-STACK = ["Python · SQL · Polars · DuckDB · Shell", "Rust · Java · TypeScript · JavaScript", "Next.js · React · Three.js (R3F)",
-         "FastAPI · Pydantic · LangChain · LangGraph", "Docker · Cloudflare · DNS · CI/CD"]
+FOCO = ["Data pipelines · document extraction", "LLM agents · LangGraph · LangChain", "RAG · MCP servers · local LLMs", "Native data engines in Rust"]
+STACK = ["Python · SQL · PostgreSQL · Polars · DuckDB", "Rust · Java · TypeScript · Julia · Shell", "Next.js · React · Three.js (R3F)",
+         "FastAPI · Pydantic · LangChain · MCP · n8n", "Docker · Linux · Cloudflare · DNS · CI/CD"]
 AGORA = ["Moving into DevOps: Docker Compose · Cloudflare Tunnel · DNS · CI/CD", "Open to talk: data · backend · AI automation"]
 ALT = "Focus, stack and now"
 
 # ---- sobre ----
-ABOUT = ["Data Engineering · ETL · document extraction", "Backend · APIs · FastAPI · Spring Boot", "AI · LLM agents · RAG · LangGraph",
-         "DevOps · Docker · Cloudflare · DNS · CI/CD", "Systems · native data engines in Rust", "Frontend · Next.js · Three.js · TypeScript",
-         "Off-code · anime · manga · music"]
+ABOUT = ["Data Engineering · ETL · PostgreSQL · DuckDB", "Backend · APIs · FastAPI · Spring Boot", "AI · LLM agents · RAG · MCP · LangGraph",
+         "DevOps · Docker · Linux · Cloudflare · CI/CD", "Systems · Rust data engines · Julia", "Frontend · Next.js · React · Three.js",
+         "Automation · n8n · Playwright · scripting", "Off-code · anime · manga · music"]
 ay = 62 + (len(ABOUT) - 1) * 28  # baseline da última linha
 about_body = lines(44, 62, 28, ABOUT) + f'<rect class="cur" x="{44 + (len(ABOUT[-1]) + 2) * 10.2 + 4:.0f}" y="{ay - 14}" width="10" height="17" fill="{P}"/>'
-about = card(20, 20, 652, 230, "", about_body)
-(A / "about.svg").write_text(frame(700, 270, "About: " + "; ".join(ABOUT), "About", f".t{{font:700 17px {MONO};fill:{B}}}", about, 14))
+about = card(20, 20, 652, 258, "", about_body)
+(A / "about.svg").write_text(frame(700, 298, "About: " + "; ".join(ABOUT), "About", f".t{{font:700 17px {MONO};fill:{B}}}", about, 14))
 
 # ---- bento desktop ----
 css = (f".h{{font:900 28px {MONO};fill:{B};letter-spacing:2px}}.t{{font:700 15px {MONO};fill:{B}}}")
